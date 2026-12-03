@@ -1,3194 +1,414 @@
-<!doctype html>
-<html lang="fr">
- <head>
-    <meta http-equiv="Cache-Control" content="max-age=31536000, immutable">
-<meta name="theme-color" content="#000000">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Mon Travail</title>
-  <style>
-    :root {
-        --carousel-image-width: 380px;
-        --carousel-image-height: 600px;
-        --carousel-image-width-mobile: 480px;
-        --carousel-image-height-mobile: 320px;
-        --related-block-top: 960px;
-
-        /* Variables pour les flèches (ajustables ici) */
-        --nav-circle-size: 40px;
-        --nav-circle-offset-x: 0px;
-        --nav-circle-offset-y: 0px;
-        --nav-circle-bg: rgba(255, 255, 255, 0.0);
-        --nav-circle-border: rgba(255, 255, 255, 0.2);
-        --nav-circle-blur: 5px;
-        }
-
-        body {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            background: #000;
-            color: #fff;
-            font-family: 'Arial', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* Interface 0 - Écran d'introduction avec transition */
-        .intro-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #1a1a1a, #000);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            animation: fadeOutIntro 1s ease 4s forwards;
-            cursor: pointer;
-        }
-
-        .intro-screen.skip {
-            animation: quickFadeOut 0.8s ease forwards;
-        }
-
-        .intro-content {
-            text-align: center;
-            position: relative;
-        }
-
-        .intro-title {
-            font-size: 4rem;
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            font-weight: 900;
-            letter-spacing: 8px;
-            margin: 0;
-            background: linear-gradient(45deg, #fff, #ccc, #fff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: titleGlow 2s ease-in-out infinite alternate;
-            position: relative;
-            z-index: 2;
-        }
-
-        .intro-subtitle {
-            font-size: 1.5rem;
-            font-family: 'Arial', sans-serif;
-            font-weight: 300;
-            letter-spacing: 3px;
-            margin: -5px 0 0 0;
-            color: rgba(255, 255, 255, 0.8);
-            position: relative;
-            z-index: 2;
-            animation: fadeInFloat 1s ease 2s both;
-        }
-
-        .floating-object-1 {
-            position: absolute;
-            width: 100px;
-            height: 100px;
-            background-image: url('https://i.imgur.com/VW83IDU.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            top: -50px;
-            left: -130px;
-            animation: float1 3s ease-in-out infinite, fadeInFloat 1s ease 0.5s both;
-            filter: drop-shadow(0 10px 20px rgba(255, 255, 255, 0.2));
-        }
-
-        .floating-object-2 {
-            position: absolute;
-            width: 80px;
-            height: 80px;
-            background-image: url('https://i.imgur.com/VW83IDU.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            top: 10px;
-            right: -110px;
-            animation: float2 2.5s ease-in-out infinite reverse, fadeInFloat 1s ease 1s both;
-            filter: drop-shadow(0 8px 16px rgba(255, 255, 255, 0.15));
-        }
-
-        .floating-object-3 {
-            position: absolute;
-            width: 60px;
-            height: 60px;
-            background-image: url('https://i.imgur.com/VW83IDU.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            bottom: -30px;
-            left: 60px;
-            animation: float3 2.8s ease-in-out infinite, fadeInFloat 1s ease 1.5s both;
-            filter: drop-shadow(0 6px 12px rgba(255, 255, 255, 0.1));
-        }
-
-        .main-content {
-            opacity: 0;
-            animation: fadeInMain 1s ease 5s forwards;
-        }
-
-        /* Transitions d'interface */
-        @keyframes fadeOutIntro {
-            to {
-                opacity: 0;
-                visibility: hidden;
-            }
-        }
-
-        @keyframes fadeInMain {
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes quickFadeOut {
-            to {
-                opacity: 0;
-                visibility: hidden;
-            }
-        }
-
-        @keyframes quickFadeIn {
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes titleGlow {
-            from {
-                text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-            }
-            to {
-                text-shadow: 0 0 40px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.3);
-            }
-        }
-
-        @keyframes fadeInFloat {
-            from {
-                opacity: 0;
-                transform: translateY(30px) scale(0.8);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        @keyframes float1 {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-20px) rotate(10deg);
-            }
-        }
-
-        @keyframes float2 {
-            0%, 100% {
-                transform: translateY(0px) translateX(0px) rotate(0deg);
-            }
-            33% {
-                transform: translateY(-15px) translateX(10px) rotate(-5deg);
-            }
-            66% {
-                transform: translateY(10px) translateX(-5px) rotate(5deg);
-            }
-        }
-
-        @keyframes float3 {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg) scale(1);
-            }
-            50% {
-                transform: translateY(-25px) rotate(15deg) scale(1.1);
-            }
-        }
-
-        .header {
-            text-align: center;
-            padding: 60px 20px;
-            background: #000;
-            backdrop-filter: blur(10px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .header h1 {
-            font-size: 3.5rem;
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            font-weight: 900;
-            letter-spacing: 3px;
-            margin: 0;
-            background: linear-gradient(45deg, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .header p {
-            font-size: 1.2rem;
-            margin-top: 20px;
-            opacity: 0.8;
-            font-weight: 300;
-        }
-
-        /* Section profil */
-        .profile-container {
-            display: flex;
-            align-items: flex-start;
-            gap: 30px;
-            max-width: 1200px;
-            margin: 40px auto 0;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInProfile 1s ease 0.5s forwards;
-        }
-
-        .profile-section {
-            flex: 1;
-            padding: 30px;
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(15px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        @keyframes fadeInProfile {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .profile-photo {
-            width: 200px;
-            min-height: 290px;
-            border-radius: 15px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border: 3px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            flex-shrink: 0;
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: scale(0.8);
-            animation: fadeInPhoto 1s ease 1s forwards;
-        }
-
-        @keyframes fadeInPhoto {
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .profile-photo::before {
-            content: '👤';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 3rem;
-            opacity: 0.7;
-        }
-
-        .profile-info {
-            flex: 1;
-            text-align: left;
-        }
-
-        .profile-name {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            background: linear-gradient(45deg, #fff, #ddd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            opacity: 0;
-            transform: translateX(-20px);
-            animation: slideInText 0.8s ease 1.2s forwards;
-        }
-
-        .profile-title {
-            font-size: 1.1rem;
-            color: #ccc;
-            margin-bottom: 15px;
-            font-weight: 300;
-            opacity: 0;
-            transform: translateX(-20px);
-            animation: slideInText 0.8s ease 1.4s forwards;
-        }
-
-        .profile-description {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            opacity: 0.9;
-            margin-bottom: 20px;
-            opacity: 0;
-            transform: translateX(-20px);
-            animation: slideInText 0.8s ease 1.6s forwards;
-        }
-
-        @keyframes slideInText {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .skills-section {
-            margin-top: 15px;
-        }
-
-        .skills-title {
-            font-size: 0.9rem;
-            color: #aaa;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-            font-weight: 500;
-            opacity: 0;
-            transform: translateY(10px);
-            animation: fadeInSkills 0.8s ease 1.8s forwards;
-        }
-
-        .skills-logos {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .skill-logo {
-            width: 35px;
-            height: 35px;
-            background: none;
-            border: none;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-            opacity: 0;
-            transform: scale(0.5);
-            animation: popInLogo 0.6s ease forwards;
-        }
-
-        .skill-logo:nth-child(1) { animation-delay: 2s; }
-        .skill-logo:nth-child(2) { animation-delay: 2.1s; }
-        .skill-logo:nth-child(3) { animation-delay: 2.2s; }
-        .skill-logo:nth-child(4) { animation-delay: 2.3s; }
-        .skill-logo:nth-child(5) { animation-delay: 2.4s; }
-        .skill-logo:nth-child(6) { animation-delay: 2.5s; }
-
-
-        @keyframes fadeInSkills {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes popInLogo {
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .skill-logo:hover {
-            background: transparent;
-            border-color: none;
-        }
-
-        /* Logos spécifiques */
-        .skill-logo.after-effects {
-            background-image: url('Adobe_After_Effects_logo.png'); /* Chemin relatif vers ton image locale */
-            background-size: contain; /* Pour que l'image s'adapte bien */
-            background-repeat: no-repeat;
-            background-position: center;
-            color: transparent; /* Cache le texte "Ae" si tu le gardes */
-        }
-
-        .skill-logo.photoshop {
-            background-image: url('Adobe_Photoshop_logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            color: transparent;
-        }
-
-        .skill-logo.premiere {
-            background-image: url('Adobe_Premiere_Pro_logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            color: transparent;
-        }
-
-        .skill-logo.illustrator {
-            background-image: url('Adobe_Illustrator_logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            color: transparent;
-        }
-
-        .skill-logo.davinci {
-            background-image: url('DaVinci_Resolve_Studio_logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            color: transparent;
-        }
-
-        .skill-logo.audition {
-            background-image: url('Adobe_Audition_CC_logo.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            color: transparent;
-        }
-
-        /* Menu hamburger */
-        .menu-toggle {
-            position: fixed;
-            top: 30px;
-            left: 30px;
-            width: 50px;
-            height: 50px;
-            background: transparent;
-            cursor: pointer;
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.3s ease;
-        }
-
-        .menu-toggle:hover {
-            transform: scale(1.05);
-        }
-
-        .menu-line {
-            width: 32px;
-            height: 4px;
-            background: #fff;
-            transition: all 0.3s ease;
-            border-radius: 10px;
-        }
-
-        .menu-toggle.active .menu-line:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        .menu-toggle.active .menu-line:nth-child(2) {
-            opacity: 0;
-        }
-
-        .menu-toggle.active .menu-line:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -6px);
-        }
-
-        /* Menu de navigation */
-        .nav-menu {
-            position: fixed;
-            top: 0;
-            left: -100%;
-            width: 300px;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0,0,0,0.95), rgba(26,26,26,0.95));
-            backdrop-filter: blur(20px);
-            border-right: 1px solid rgba(255, 255, 255, 0.1);
-            z-index: 999;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            display: flex;
-            flex-direction: column;
-            padding-top: 100px;
-        }
-
-        .nav-menu.active {
-            left: 0;
-        }
-
-        .nav-link {
-            color: #fff;
-            text-decoration: none;
-            font-size: 1.2rem;
-            font-weight: 300;
-            padding: 20px 40px;
-            transition: all 0.3s ease;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            opacity: 0;
-            transform: translateX(50px);
-        }
-
-        .nav-menu.active .nav-link {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .nav-menu.active .nav-link:nth-child(1) { transition-delay: 0.1s; }
-        .nav-menu.active .nav-link:nth-child(2) { transition-delay: 0.2s; }
-        .nav-menu.active .nav-link:nth-child(3) { transition-delay: 0.3s; }
-        .nav-menu.active .nav-link:nth-child(4) { transition-delay: 0.4s; }
-        .nav-menu.active .nav-link:nth-child(5) { transition-delay: 0.5s; }
-
-        .nav-link:hover {
-            background: rgba(255, 255, 255, 0.1);
-            padding-left: 50px;
-        }
-
-        .nav-link::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 3px;
-            background: linear-gradient(45deg, #fff, #ccc);
-            transform: scaleY(0);
-            transition: transform 0.3s ease;
-        }
-
-        .nav-link:hover::before {
-            transform: scaleY(1);
-        }
-
-        /* Overlay pour fermer le menu */
-        .nav-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 998;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .nav-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            padding: 60px 40px;
-            max-width: 1400px;
-            margin: 0 auto;
-            background: rgba(0,0,0,0.3);
-            backdrop-filter: blur(5px);
-            border-radius: 20px;
-        }
-
-        /* Animation pop pour la mosaïque de projets */
-        @keyframes projectPopIn {
-          0% {
-            opacity: 0;
-            transform: scale(0.8) translateY(20px);
-          }
-          60% {
-            opacity: 1;
-            transform: scale(1.05) translateY(0);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-          }
-        }
-
-        /* Quand on ajoute la classe .pop-animate, chaque tuile pop avec un décalage */
-        .portfolio-grid.pop-animate .portfolio-item {
-          opacity: 0;
-          transform: scale(0.8) translateY(20px);
-          animation: projectPopIn 0.45s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-          animation-delay: var(--pop-delay, 0s);
-        }
-
-
-
-        .portfolio-item.tall-item {
-          grid-row: span 2;        /* occupe deux rangées */
-          height: 490px;
-          aspect-ratio: auto;      /* garde une forme verticale harmonieuse */
-        }
-
-        /* Sur mobile : redevient normal */
-        @media (max-width: 768px) {
-          .portfolio-item.tall-item {
-            grid-row: span 1;
-            height: auto;
-            aspect-ratio: 4 / 3;
-          }
-        }
-
-        /* === Hover smooth final sur les projets (override) === */
-        .portfolio-item {
-            position: relative;
-            aspect-ratio: 4/3;
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            background: linear-gradient(135deg, #333, #1a1a1a);
-            border: 1px solid #333;
-
-            /* transition plus lente & fluide */
-            will-change: transform, box-shadow;
-            transition:
-                transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
-                box-shadow 0.55s ease,
-                border-color 0.55s ease;
-        }
-
-        .portfolio-item:hover {
-            /* grandit doucement + monte un peu */
-            transform: translateY(-6px) scale(1.04) !important;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.40) !important;
-            border-color: #777 !important;
-        }
-
-
-        
-
-        .portfolio-image {
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            transition: all 0.4s ease;
-            position: relative;
-        }
-
-        .portfolio-image.booska-p-image {
-            background-size: contain !important;
-            background-color: #f1f1f1;
-        }
-
-        .portfolio-image.vaybzs-image-position {
-            background-position: center 25% !important;
-        }
-
-        .portfolio-item:hover .portfolio-image {
-            transform: scale(1.1);
-        }
-
-        .portfolio-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            padding: 30px 20px 20px;
-            transform: translateY(100%);
-            transition: all 0.4s ease;
-        }
-
-        .portfolio-item:hover .portfolio-overlay {
-            transform: translateY(0);
-        }
-
-        .portfolio-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .portfolio-category {
-            font-size: 0.9rem;
-            opacity: 0.7;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Modal */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0);
-            display: none;
-            z-index: 9999;
-            opacity: 0;
-            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .modal.show {
-            display: block;
-            opacity: 1;
-            background: rgba(0, 0, 0, 0.9);
-        }
-
-        .modal-content {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow-y: auto;
-            padding: 0;
-        }
-
-        .modal-main-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            min-height: 100vh;
-            padding: 10px 40px 60px;
-            text-align: center;
-            transform: translateY(30px);
-            opacity: 0;
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            position: relative;
-        }
-
-        .modal.show .modal-main-section {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .image-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0px;
-            height: 70vh;
-            width: 100%;
-            perspective: 1000px;
-        }
-
-        .image-carousel {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .carousel-image {
-            position: absolute;
-            width: var(--carousel-image-width);
-            height: var(--carousel-image-height);
-            border-radius: 20px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-            cursor: pointer;
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            top: 50%;
-            left: 50%;
-            transform-origin: center center;
-            opacity: 0;
-            transform: translate(-50%, -30%) scale(0.8);
-        }
-
-        .modal.show .carousel-image {
-            opacity: 1;
-        }
-
-        .carousel-image.center {
-            z-index: 10;
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .carousel-image.left {
-            z-index: 5;
-            opacity: 0.7;
-            transform: translate(-80%, -50%) scale(0.8);
-            filter: blur(1px);
-        }
-
-        .carousel-image.right {
-            z-index: 5;
-            opacity: 0.7;
-            transform: translate(-20%, -50%) scale(0.8);
-            filter: blur(1px);
-        }
-
-        .carousel-image.far-left {
-            z-index: 1;
-            opacity: 0.4;
-            transform: translate(-110%, -50%) scale(0.6);
-            filter: blur(2px);
-        }
-
-        .carousel-image.far-right {
-            z-index: 1;
-            opacity: 0.4;
-            transform: translate(10%, -50%) scale(0.6);
-            filter: blur(2px);
-        }
-
-        .carousel-indicators {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            margin:  5px 0 30px 0;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s;
-        }
-
-        .modal.show .carousel-indicators {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .indicator-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .indicator-dot.active {
-            background: rgba(255, 255, 255, 0.9);
-            transform: scale(1.2);
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
-        }
-
-        .indicator-dot:hover {
-            background: rgba(255, 255, 255, 0.6);
-            transform: scale(1.1);
-        }
-
-        .modal-text {
-            position: relative;  /* Permet un positionnement indépendant */
-            max-width: 800px;
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s;
-            /* Exemples d'ajustements : Modifiez ces valeurs pour déplacer la description */
-            top: -420px;  /* Déplacement vertical (positif = vers le bas, négatif = vers le haut) */
-            left: 300px; /* Déplacement horizontal (positif = vers la droite, négatif = vers la gauche) */
-            /* Ou utilisez transform pour un déplacement plus fluide */
-            /* transform: translate(0px, 0px); */  /* Décommentez et ajustez X (horizontal) / Y (vertical) */
-        }
-
-        .modal.show .modal-text {
-            opacity: 1;
-            transform: translateY(0);  /* Conserve l'animation d'entrée, mais vous pouvez l'ajuster si besoin */
-        }
-
-        /* === BLOC LOGICIELS CORRIGÉ - INDÉPENDANT, EN DESSOUS === */
-        .modal-skills {
-            max-width: 300px !important;  /* Change cette valeur pour modifier la largeur */
-            width: 100% !important;
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 0px 25px 25px 25px !important;   /* Remonte le contenu ! */  /* Change cette valeur pour modifier l'espace intérieur */
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s;
-            position: relative;
-            top: -400px;  /* Ajuste pour placer en dessous - change si besoin */
-            left: 50px;
-            text-align: center;
-            min-height: 95px;
-            z-index: 20;
-        }
-
-        .modal.show .modal-skills {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .modal-skills .skills-title {
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            font-weight: 900;
-            font-size: 1.5rem;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            background: linear-gradient(45deg, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.2s ease-out forwards;
-        }
-
-        .modal-skills .skills-logos {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-        }
-
-        /* === NOUVEAU BLOC COMPÉTENCES - SIMILAIRE À LOGICIELS === */
-        .modal-competences {
-            max-width: 480px !important;
-            width: 100% !important;
-            background: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 18px 20px 28px !important;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.7s; /* Légèrement décalé (0.7s au lieu de 0.5s) */
-            position: relative;
-            top: -528px;     /* Placé en dessous du bloc "Logiciels" */
-            left: 460px;
-            text-align: center;
-            min-height: 125px;
-            z-index: 20;
-            box-sizing: border-box;
-        }
-
-        .modal.show .modal-competences {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .modal-competences .competences-title {
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            font-weight: 900;
-            font-size: 1.5rem;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            background: linear-gradient(45deg, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
-
-        .modal-competences .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 8px;
-            justify-content: center;
-        }
-
-        .tech-tag {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            color: #ccc;
-            backdrop-filter: blur(10px);
-            opacity: 0;
-            transform: scale(0.5);
-            animation: popInLogo 0.6s ease forwards; /* Utilise la même animation que les logos */
-        }
-
-        .tech-tag:nth-child(1) { animation-delay: 2.5s; } /* Décalage après les logos (en supposant 5 logos max, on commence à 2.5s) */
-        .tech-tag:nth-child(2) { animation-delay: 2.6s; }
-        .tech-tag:nth-child(3) { animation-delay: 2.7s; }
-        .tech-tag:nth-child(4) { animation-delay: 2.8s; }
-        .tech-tag:nth-child(5) { animation-delay: 2.9s; }
-
-        /* Section projets supplémentaires dans la modal */
-        .modal-additional-projects {
-          position: absolute;           /* ← CLÉ : Sort du flux */
-          top: var(--related-block-top);                   /* ← Ajuste ICI pour la hauteur fixe */
-          left: 50%;                    /* Centre horizontalement */
-          transform: translateX(-50%);  /* Centre parfait */
-          width: calc(100% - 80px);
-          max-width: 1000px;
-          box-sizing: border-box;
-          padding: 40px;
-          background: rgba(0, 0, 0, 0.1);
-          backdrop-filter: blur(10px);
-          border-radius: 20px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          opacity: 0;
-          transform: translateX(-50%) translateY(30px);
-          transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.7s;
-          z-index: 5;
-        }
-
-        .modal.show .modal-additional-projects {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .modal-additional-projects h2 {
-            text-align: center;
-            font-size: 2.5rem;
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            font-weight: 900;
-            letter-spacing: 2px;
-            margin-bottom: 40px;
-            background: linear-gradient(45deg, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .modal-projects-container {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-
-        .modal-project-row {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            margin-bottom: 35px;
-            padding: 25px;
-            background: rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(5px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            opacity: 0;
-            transform: translateY(60px);
-            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .modal-project-row.animate-in {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .modal-project-row:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-
-        .modal-project-image-large {
-            flex: 1;
-            aspect-ratio: 16/10;
-            border-radius: 15px;
-            background-size: cover;
-            background-position: center;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .modal-project-image-large:hover {
-            transform: scale(1.02);
-            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .modal-project-image-large::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1));
-            transition: all 0.4s ease;
-        }
-
-        .modal-project-image-large:hover::before {
-            background: linear-gradient(45deg, rgba(0,0,0,0.1), rgba(0,0,0,0));
-        }
-
-        .modal-project-info {
-            flex: 1;
-            padding: 15px;
-        }
-
-        .modal-project-info h3 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            background: linear-gradient(45deg, #fff, #ddd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .modal-project-info .category {
-            font-size: 0.9rem;
-            color: #aaa;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            font-weight: 300;
-        }
-
-        .modal-project-info p {
-            font-size: 1rem;
-            line-height: 1.6;
-            opacity: 0.9;
-            margin-bottom: 20px;
-        }
-
-        .modal-project-info .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .tech-tag {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            color: #ccc;
-            backdrop-filter: blur(10px);
-        }
-
-        .view-project-btn {
-            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            color: #fff;
-            padding: 10px 25px;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.9rem;
-            font-weight: 500;
-            backdrop-filter: blur(10px);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .view-project-btn:hover {
-            background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
-            border-color: rgba(255, 255, 255, 0.4);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(255, 255, 255, 0.1);
-        }
-
-        .modal-title {
-            font-size: 2.8rem;
-            font-weight: 300;
-            margin-bottom: 25px;
-            letter-spacing: 2px;
-            background: linear-gradient(45deg, #fff, #ccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .modal-description {
-            font-size: 1.2rem;
-            line-height: 1.7;
-            opacity: 0.9;
-            text-align: justify;
-        }
-
-        .close-modal {
-            position: fixed;
-            top: 90px;
-            right: 200px;
-            font-size: 2rem;
-            color: #fff;
-            cursor: pointer;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            z-index: 10001;
-        }
-
-        .close-modal:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: rotate(90deg);
-        }
-
-        /* Styles pour les pages */
-        .page-content {
-            opacity: 1;
-            transform: translateX(0);
-            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .page-content.slide-out-left {
-            opacity: 0;
-            transform: translateX(-100px);
-        }
-
-        .page-content.slide-out-right {
-            opacity: 0;
-            transform: translateX(100px);
-        }
-
-        .page-content.slide-in-left {
-            opacity: 0;
-            transform: translateX(-100px);
-        }
-
-        .page-content.slide-in-right {
-            opacity: 0;
-            transform: translateX(100px);
-        }
-
-        @media (max-width: 768px) {
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-                padding: 40px 20px;
-                gap: 20px;
-            }
-
-            .header h1 {
-                font-size: 2.5rem;
-            }
-
-            .nav-menu {
-                width: 100%;
-                left: -100%;
-            }
-
-            .nav-menu.active {
-                left: 0;
-            }
-
-            .image-container {
-                height: 65vh;
-            }
-
-            .carousel-image {
-                width: var(--carousel-image-width-mobile);
-                height: var(--carousel-image-height-mobile);
-            }
-
-            .modal-title {
-                font-size: 2.2rem;
-            }
-
-            .modal-project-row {
-                flex-direction: column !important;
-                gap: 20px;
-            }
-
-            .modal-project-row:nth-child(even) {
-                flex-direction: column !important;
-            }
-
-            .modal-additional-projects {
-                padding: 40px 20px 20px;
-            }
-
-            /* Responsive pour la section profil */
-            .profile-container {
-                flex-direction: column;
-                gap: 20px;
-                margin: 30px 20px 0;
-            }
-
-            .profile-section {
-                padding: 25px 20px;
-            }
-
-            .profile-photo {
-                width: 100px;
-                height: 120px;
-                min-height: 120px;
-                margin: 0 auto;
-            }
-
-            .profile-info {
-                text-align: center;
-            }
-
-            .profile-name {
-                font-size: 1.5rem;
-            }
-
-            .profile-title {
-                font-size: 1rem;
-            }
-
-            .profile-description {
-                font-size: 0.9rem;
-            }
-
-            .skills-logos {
-                justify-content: center;
-            }
-
-            .skill-logo {
-                width: 32px;
-                height: 32px;
-                font-size: 1rem;
-            }
-        }
-
-        .carousel-group {
-          position: relative;  /* Permet un positionnement indépendant */
-          width: 100%;
-          /* Exemples d'ajustements : Modifiez ces valeurs pour déplacer le groupe */
-          top: 100px;  /* Déplacement vertical (positif = vers le bas, négatif = vers le haut) */
-          left: -500px; /* Déplacement horizontal (positif = vers la droite, négatif = vers la gauche) */
-          /* Ou utilisez transform pour un déplacement plus fluide sans affecter le flux du layout */
-          /* transform: translate(0px, 0px); */  /* Décommentez et ajustez les valeurs X/Y */
-          transition: all 0.3s ease;  /* Optionnel : Transitions fluides lors des changements de position */
-        }
-
-        .animate-title {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInUpFast {
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* === FLÈCHES DE NAVIGATION AVEC CERCLE AJUSTABLE === */
-        .project-nav-left, .project-nav-right {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
-            cursor: pointer;
-            z-index: 15;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            overflow: hidden;
-
-            /* Variables personnalisables pour le cercle */
-            --circle-size: 50px;           /* Taille du cercle */
-            --circle-offset-x: 0px;        /* Déplacement horizontal (positif = droite) */
-            --circle-offset-y: 0px;        /* Déplacement vertical (positif = bas) */
-            --circle-bg: rgba(255, 255, 255, 0.1);
-            --circle-border: rgba(255, 255, 255, 0.2);
-            --circle-blur: 5px;
-        }
-
-        .project-nav-left::after, .project-nav-right::after {
-            content: '';
-            position: absolute;
-            width: var(--circle-size);
-            height: var(--circle-size);
-            background: var(--circle-bg);
-            border: 1px solid var(--circle-border);
-            border-radius: 50%;
-            backdrop-filter: blur(var(--circle-blur));
-            transition: all 0.3s ease;
-            z-index: -1;
-
-            /* Position centrée + offset personnalisé */
-            left: calc(50% + var(--circle-offset-x));
-            top: calc(50% + var(--circle-offset-y));
-            transform: translate(-50%, -50%);
-        }
-
-        .project-nav-left:hover::after, .project-nav-right:hover::after {
-            background: rgba(255, 255, 255, 0.25);
-            border-color: rgba(255, 255, 255, 0.4);
-            transform: translate(-50%, -50%) scale(1.15);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-        }
-
-        .project-nav-left:hover, .project-nav-right:hover {
-            transform: translateY(-50%) scale(1.05);
-        }
-
-        /* Position des boutons */
-        .project-nav-left { left: 530px; }
-        .project-nav-right { right: -400px; }
-
-        /* Flèches (barres) */
-        .arrow-line {
-            width: 20px;
-            height: 3px;
-            background: white;
-            border-radius: 2px;
-            position: absolute;
-            transition: all 0.3s ease;
-        }
-
-        /* Flèche gauche */
-        .project-nav-left .top {
-            top: 50%;
-            left: 12px;
-            transform: translateY(-50%) rotate(45deg);
-            transform-origin: left center;
-        }
-        .project-nav-left .bottom {
-            top: 50%;
-            left: 12px;
-            transform: translateY(-50%) rotate(-45deg);
-            transform-origin: left center;
-        }
-
-        /* Flèche droite */
-        .project-nav-right .top {
-            top: 50%;
-            right: 16px;
-            transform: translateY(-50%) rotate(-45deg);
-            transform-origin: right center;
-        }
-        .project-nav-right .bottom {
-            top: 50%;
-            right: 16px;
-            transform: translateY(-50%) rotate(45deg);
-            transform-origin: right center;
-        }
-
-        /* Nouvelles animations pour la transition entre projets */
-        @keyframes slideOutLeft {
-          from { opacity: 1; transform: translateX(0); }
-          to { opacity: 0; transform: translateX(-100%); }
-        }
-
-        @keyframes slideOutRight {
-          from { opacity: 1; transform: translateX(0); }
-          to { opacity: 0; transform: translateX(100%); }
-        }
-
-        @keyframes slideInLeft {
-          from { opacity: 0; transform: translateX(-100%); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-
-        @keyframes slideInRight {
-          from { opacity: 0; transform: translateX(100%); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-
-        .slide-out-left {
-          animation: slideOutLeft 0.6s forwards;
-        }
-
-        .slide-out-right {
-          animation: slideOutRight 0.6s forwards;
-        }
-
-        .slide-in-left {
-          animation: slideInLeft 0.6s forwards;
-        }
-
-        .slide-in-right {
-          animation: slideInRight 0.6s forwards;
-        }
-
-    
-
-/* === FIXED MODAL RESPONSIVE BEHAVIOR === */
-
-/* === DANY - Responsive sous 1920x1080 (Version finale) === */
-/* Même forme, tout se réduit proportionnellement, flèches sous la zone droite */
-
-@media screen and (max-width: 1919px) and (min-width: 1281px) {
-
-  /* 1. Tout le contenu de la modal se réduit légèrement
-        pour éviter tout débordement horizontal */
-  .modal-main-section {
-    transform-origin: top center;
-    transform: scale(0.85);
-  }
-
-  .modal.show .modal-main-section {
-    transform-origin: top center;
-    transform: scale(0.85);
-  }
-
-  .modal,
-  .modal-content {
-    max-width: 100vw;
-    overflow-x: hidden;
-  }
-
-  /* 2. On déplace uniquement les flèches :
-        elles gardent leur position horizontale,
-        mais descendent sous la zone texte/logos/compétences. */
-
-  /* On fait en sorte que les flèches ne soient plus "bloquées"
-     dans le conteneur de l'image du carrousel */
-  .image-container {
-    position: static;
-  }
-
-  .project-nav-left,
-  .project-nav-right {
-    position: absolute;
-    top: auto;
-    bottom: 260px;          /* distance par rapport au bas de la modal (ajuste si besoin) */
-    transform: none;
-    z-index: 30;
-  }
-
-  /* On garde les mêmes positions horizontales que le layout 1920x1080 */
-  .project-nav-left {
-    left: 370px;
-  }
-
-  .project-nav-right {
-    right: -570px;
-  }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dany Sedrati — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : énergique, culture rap & motion, sûr de lui
+   IDEA   : une roue de cartes (comme un jeu qu'on étale) qui distribue les projets sur la page
+   PICTURE: la roue de cartes verticales qui tourne sous PORTFOLIO en néon
+   COLOUR : fond mouvant rouge-orangé (#ff4a12 / #d81b0b) qui fond vers le presque-noir #0b0b0b, accent blanc
+   TYPE   : Archivo étendu (125) très gras pour les titres, Archivo normal pour le texte
+   LAYOUT : écran 1 = menu + roue ; puis About me, Work, Expérience, projets qui apparaissent un par un */
+:root{color-scheme:dark;--bg:#0b0b0b;--ink:#f4efec;--mute:#a59d98;--hot:#ff4a12;--hot2:#ff8a3d;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wide{font-stretch:125%;font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+
+/* ---------- barre du haut ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:auto 1fr;align-items:center;height:72px;padding:0 max(3vw,14px);transition:background .4s,backdrop-filter .4s}
+.top.solid{background:rgba(11,11,11,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand,.nav{display:flex;align-items:center;gap:clamp(10px,2vw,28px);font-size:12px}
+.nav{justify-content:flex-end}
+.brand a,.nav a{text-decoration:none;padding:12px 2px;position:relative;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.plus{width:11px;height:11px;position:relative;flex:none;animation:spin 6s linear infinite;opacity:.8}
+.plus::before,.plus::after{content:"";position:absolute;background:currentColor;left:5px;top:0;width:1px;height:11px}
+.plus::after{transform:rotate(90deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tab{position:absolute;top:0;left:50%;margin-left:calc(clamp(56px,9vw,120px)/-2);width:clamp(56px,9vw,120px);height:44px;background:var(--hot);box-shadow:0 0 30px rgba(255,74,18,.7);animation:tab 4s ease-in-out infinite;transform-origin:top}
+@keyframes tab{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-2;background:#160300;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.9;will-change:transform}
+.b1{width:60vmax;height:60vmax;left:-15vmax;top:-20vmax;background:#ff4a12;animation:d1 12s ease-in-out infinite}
+.b2{width:55vmax;height:55vmax;right:-18vmax;top:-10vmax;background:#c8150a;animation:d2 14s ease-in-out infinite}
+.b3{width:45vmax;height:45vmax;left:25vw;top:15vh;background:#ff8a3d;opacity:.6;animation:d3 10s ease-in-out infinite}
+.b4{width:50vmax;height:50vmax;left:-10vw;top:40vh;background:#000;opacity:.85;animation:d4 13s ease-in-out infinite}
+.b5{width:40vmax;height:40vmax;right:-5vw;top:45vh;background:#5a0700;animation:d2 16s ease-in-out infinite reverse}
+@keyframes d1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(22vw,16vh) scale(1.2)}66%{transform:translate(8vw,-6vh) scale(.9)}}
+@keyframes d2{0%,100%{transform:translate(0,0) scale(1)}30%{transform:translate(-24vw,20vh) scale(.85)}70%{transform:translate(-6vw,-8vh) scale(1.15)}}
+@keyframes d3{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(-26vw,-12vh) scale(1.3)}50%{transform:translate(-10vw,14vh) scale(.9)}75%{transform:translate(18vw,4vh) scale(1.15)}}
+@keyframes d4{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(34vw,-14vh) scale(1.15)}75%{transform:translate(12vw,6vh) scale(.95)}}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.title{position:absolute;left:0;right:0;top:clamp(84px,11vh,130px);text-align:center;margin:0;font-size:clamp(46px,10.5vw,150px);line-height:1;color:#fff;
+  text-shadow:0 0 6px #fff,0 0 22px #ffc2a3,0 0 48px #ff6a2a,0 0 96px #ff3d00;animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 4px #fff,0 0 14px #ffc2a3,0 0 34px #ff6a2a,0 0 70px #ff3d00;opacity:.93}}
+.who{position:absolute;left:0;right:0;padding:0 16px;top:calc(clamp(84px,11vh,130px) + clamp(46px,10.5vw,150px) + 10px);text-align:center;font-size:clamp(11px,1.2vw,14px);color:#ffe3d6;opacity:.9}
+.wheel{position:absolute;inset:0;z-index:2;user-select:none;-webkit-user-select:none}
+.card{position:absolute;left:0;top:0;will-change:transform;cursor:grab;transition:opacity .5s;touch-action:pan-y}
+.wheel.dragging .card{cursor:grabbing}
+.card.gone{opacity:0;pointer-events:none}
+.cin{width:100%;height:100%;border-radius:16px;overflow:hidden;position:relative;background:#1a1a1a;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s;outline:none}
+.cin img{width:100%;height:100%;object-fit:cover}
+.card.big .cin img{object-position:50% 25%}
+.cin span{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 8px;text-align:center;border-radius:8px;background:rgba(0,0,0,.65);font-size:12px;line-height:1.2;opacity:0;transform:translateY(8px);transition:.3s}
+.card:hover,.card:focus-within{z-index:999!important}
+.cin{transition:transform .5s cubic-bezier(.2,1.25,.35,1),box-shadow .5s}
+.card:hover .cin,.cin:focus-visible{transform:translateY(-70px) scale(1.5);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 2px #fff}
+.card.big:hover .cin,.card.big .cin:focus-visible{transform:translateY(-40px) scale(1.18)}
+.card.big .cin span{font-size:15px}
+.wheel.dragging .card:hover .cin{transform:none;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.wheel.dragging .card:hover .cin span{opacity:0}
+.card:hover .cin span,.cin:focus-visible span{opacity:1;transform:none}
+.hint{position:absolute;bottom:18px;text-shadow:0 1px 8px #000;left:0;right:0;text-align:center;font-size:12px;color:#ffd9c9;z-index:3;pointer-events:none}
+@media(min-width:601px){.hint{display:none}}
+.flyer{position:fixed;left:0;top:0;z-index:60;border-radius:16px;overflow:hidden;pointer-events:none;box-shadow:0 30px 70px rgba(0,0,0,.6);will-change:transform,width,height}
+.flyer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flyer img+img{opacity:0}
+.cin img.fit,.flyer img.fit{object-fit:contain;padding:8%}
+
+/* ---------- sections ---------- */
+.band{padding:clamp(56px,9vw,130px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.glowband{background:radial-gradient(80% 60% at 50% 0,rgba(200,30,10,.28),transparent 70%)}
+.h2{font-size:clamp(40px,8vw,104px);line-height:.95;margin:0 0 clamp(36px,6vw,72px)}
+.h2 small{display:block;font-size:14px;font-stretch:100%;font-weight:500;text-transform:none;color:var(--mute);margin-top:14px;letter-spacing:0}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:center}
+.me{aspect-ratio:3/4;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(255,60,10,.25);max-width:400px;width:100%;justify-self:center}
+.me img{width:100%;height:100%;object-fit:cover}
+.name{font-size:clamp(28px,4vw,48px);line-height:1.05;margin:0}
+.role{color:var(--hot2);font-weight:600;margin:8px 0 22px}
+.desc{color:#d9d1cc;max-width:62ch;margin:0}
+.soft{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.soft li{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:rgba(255,255,255,.03)}
+.soft img{width:22px;height:22px;border-radius:5px}
+.lbl{font-size:13px;color:var(--mute);margin:26px 0 0}
+
+.proj{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.proj.flip{grid-template-columns:minmax(0,1fr) minmax(0,340px)}
+.proj.flip .frame{order:2}
+.frame{position:relative;aspect-ratio:9/15;border-radius:20px;overflow:hidden;background:#151515;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.track{display:flex;height:100%;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.frame.landing .track{opacity:0}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:2px}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:.3s}
+.dots button.on::before{background:#fff;width:20px;border-radius:4px}
+.dots button:focus-visible{outline:2px solid #fff;border-radius:6px}
+.kind{font-size:13px;color:var(--hot2);font-weight:600;margin:0 0 10px}
+.ptitle{font-size:clamp(28px,4.2vw,54px);line-height:1.02;margin:0 0 18px;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,74,18,.12);color:#ffd2c0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+.logos{display:flex;gap:6px}
+.logos img{width:28px;height:28px;border-radius:6px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#fff;color:#111;font-weight:700;font-size:14px;text-decoration:none;transition:background .3s,color .3s}
+.go:hover,.go:focus-visible{background:var(--hot);color:#fff}
+
+.rv{opacity:0;transform:translateY(70px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.proj .txt.rv{transition-delay:.15s}
+
+footer{border-top:1px solid var(--line);background:linear-gradient(#0b0b0b,#1a0400)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin:0;padding:0;list-style:none}
+.contact li{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.contact b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:4px}
+.contact a{font-size:clamp(15px,1.5vw,18px);font-weight:600;text-decoration:none;white-space:nowrap}
+.contact a:hover{color:var(--hot2)}
+.fine{margin-top:48px;font-size:13px;color:var(--mute)}
+
+@media(max-width:1100px){.tab{display:none}.brand,.nav{gap:14px;font-size:11px}}
+@media(max-width:760px){
+  .top{grid-template-columns:auto 1fr;height:64px}.tab{display:none}.brand .plus:last-child{display:none}
+  .nav{gap:9px;font-size:10px}.nav .plus{display:none}.brand{font-size:11px}
+  .about,.proj,.proj.flip{grid-template-columns:1fr}
+  .proj.flip .frame{order:0}
+  .frame{width:min(78vw,320px);justify-self:center}
 }
-
-
-
-@media (max-width: 1280px) {
-  .modal-main-section {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-  }
-
-  .carousel-group {
-    order: 1;
-    position: relative;
-    top: 300px;
-    left: 0;
-    margin-top: 10px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .image-container {
-    height: auto;
-    min-height: 280px;
-    margin-bottom: 600px;
-    width: 100%;
-    max-width: 600px;
-  }
-
-  .carousel-image {
-    width: 90%; /* Plus large pour occuper plus d'espace sans full */
-    height: auto; /* Auto pour maintenir le ratio et éviter l'écrasement */
-    aspect-ratio: 9/16; /* Ratio pour images horizontales ; ajuste si tes images sont verticales (ex. 9/16) */
-}
-
-  .carousel-image.center,
-  .carousel-image.left,
-  .carousel-image.right,
-  .carousel-image.far-left,
-  .carousel-image.far-right {
-    display: none;
-  }
-
-  .carousel-image.center {
-    display: block;
-  }
-
-  .carousel-indicators {
-   position: relative !important;
-    bottom: auto !important;
-    top: -320px !important;          /* ← remonte les points de 35px */
-    margin-bottom: -10px !important; /* ← compense l’espace pour que la description descende */
-    z-index: 30 !important;
-  }
-
-  /* Cacher les flèches desktop sur mobile */
-  .image-container .project-nav-left,
-  .image-container .project-nav-right {
-    display: none !important;
-  }
-
-  /* Afficher les contrôles mobiles */
-  .carousel-controls {
-    order: 3;
-    display: flex !important;
-    justify-content: center;
-    align-items: center;
-    margin: 15px auto 20px auto;
-    gap: 40px;
-    width: 100%;
-  }
-
-  /* Flèches en bas et centrées entre indicateurs et description */
-  .project-nav-left,
-  .project-nav-right {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    display: inline-flex;
-    width: 50px;
-    height: 50px;
-    margin: 0;
-  }
-
-  .project-nav-left::after,
-  .project-nav-right::after {
-    width: 50px;
-    height: 50px;
-    left: 50%;
-    top: 50%;
-  }
-
-  .modal-text,
-  .modal-skills,
-  .modal-competences {
-    order: 4;
-    position: relative;
-    top: 0;
-    left: 0;
-    width: 90% !important;
-    max-width: 850px;
-    margin: 20px auto;
-    text-align: center;
-  }
-
-  .modal-additional-projects {
-    order: 5;
-    position: relative;
-    top: 0;
-    left: 0;
-    transform: none;
-    width: 90%;
-    max-width: 1000px;
-    margin-top: 60px;
-    padding: 40px 20px;
-  }
-
-  .modal.show .modal-additional-projects {
-    transform: none;
-  }
-
-  .close-modal {
-    top: 20px;
-    right: 20px;
-    width: 45px;
-    height: 45px;
-    font-size: 1.8rem;
-  }
-}
-
-/* Tablette */
-@media (max-width: 768px) {
-  .modal-main-section {
-    padding: 20px 15px;
-  }
-
-  .carousel-group {
-    order: 1;
-    margin-top: 10px;
-  }
-
-  .image-container {
-    height: auto;
-    min-height: 200px;
-  }
-
-  .carousel-indicators {
-    margin-top: 5px;
-    margin-bottom: 40px;
-  }
-
-  .project-nav-left, 
-  .project-nav-right {
-    width: 40px;
-    height: 40px;
-  }
-
-  .project-nav-left::after,
-  .project-nav-right::after {
-    width: 40px;
-    height: 40px;
-  }
-
-  .modal-text {
-    margin-top: 15px;
-  }
-
-  .modal-additional-projects {
-    margin-top: 40px;
-    padding: 30px 15px !important;
-    width: 95% !important;
-  }
-
-  .modal-additional-projects h2 {
-    font-size: 2rem;
-    margin-bottom: 25px;
-  }
-
-  .modal-project-image-large {
-    min-height: 200px;
-  }
-
-  .close-modal {
-    top: 15px;
-    right: 15px;
-    width: 40px;
-    height: 40px;
-    font-size: 1.5rem;
-  }
-}
-
-/* === Fix mobile carrousel : 1 seule carte visible, bien centrée === */
-/* Ajuste la position verticale du carrousel et des points sur mobile */
-/* Mobile – comportement comme sur le deuxième screen (carte bien visible) */
-/* Ajuste la position verticale du carrousel et des points sur mobile */
-@media (max-width: 480px) {
-
-  /* On réduit un peu le padding en haut de la modale */
-  .modal-main-section {
-    padding-top: 5px !important;
-  }
-
-  /* On remonte le groupe carrousel */
-  .carousel-group {
-    margin-top: -25px !important;  /* -15 = remonte, tu peux mettre -20 ou -30 pour encore plus haut */
-  }
-
-  /* On remonte encore légèrement la carte */
-  .image-container {
-    margin-top: -10px !important;
-    height: 65vh !important;  /* un peu moins haut → elle remonte visuellement dans l’écran */
-  }
-
-  /* On colle un peu plus les points à la carte */
-  .carousel-indicators {
-    margin-top: 0 !important;
-    margin-bottom: 10px !important;
-  }
-}
-
-/* === Décaler le contenu de la modal vers le bas pour < 1920x1080 === */
-@media screen and (max-width: 1919px) and (min-width: 1281px) {
-
-  /* On descend tout le contenu interne de la modal
-     (carrousel + description + logos + compétences + projets liés) */
-  .modal-main-section {
-    padding-top: 60px; /* tu peux ajuster cette valeur : + = plus bas, - = moins bas */
-  }
-
-  /* Les PROJETS LIÉS restent sous les blocs logiciels/compétences */
-  .modal-additional-projects {
-    margin-top: 0;
-  }
-
-  /* On remonte les FLÈCHES pour qu’elles gardent leur vertical d’origine */
-  .project-nav-left,
-  .project-nav-right {
-    margin-top: -60px; /* même compensation : elles restent visuellement au même endroit */
-  }
-
-  /* La croix (.close-modal) n’est pas touchée ici,
-     elle reste à sa position fixe (top/right) comme en 1920x1080 */
-}
-
-
-
-
-
-
-    /* === Footer contact & réseaux sociaux === */
-    .footer-contact {
-        width: fit-content;
-        max-width: 100%;
-        margin: 40px auto 60px;
-        padding: 24px 24px;
-        border-radius: 20px;
-        background: rgba(0, 0, 0, 0.4);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(10px);
-    }
-
-    .footer-contact-inner {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .footer-contact-label {
-        font-family: 'Impact', 'Arial Black', sans-serif;
-        font-weight: 900;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        font-size: 1rem;
-        background: linear-gradient(45deg, #fff, #ccc);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .footer-contact-email {
-        font-size: 1rem;
-        color: #fff;
-        text-decoration: none;
-        font-weight: 300;
-    }
-
-    .footer-contact-email:hover {
-        text-decoration: underline;
-        opacity: 0.8;
-    }
-
-    @media (max-width: 768px) {
-        .footer-contact {
-            margin: 30px auto 40px;
-            padding: 12px 18px;
-        }
-
-        .footer-contact-inner {
-            justify-content: center;
-        }
-
-        .footer-contact-label {
-            font-size: 0.9rem;
-        }
-
-        .footer-contact-email {
-            font-size: 0.9rem;
-        }
-    }
-
-    /* === Intro vidéo : remplace l'animation d'intro flottante === */
-    .intro-screen {
-        background: #000;
-        overflow: hidden;
-        animation: none;
-    }
-
-    .intro-video {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    /* Le contenu principal apparaît uniquement via skipIntro() */
-    .main-content {
-        opacity: 0;
-        animation: none;
-    }
-
-  
-        /* === Vidéo de fond pour le header (zone avec la photo de profil) === */
-        .header-bg-video {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-        }
-        .header-inner {
-            position: relative;
-            z-index: 1;
-        }
-
-  
-        /* === Restauration effet hover sur les projets de la mosaïque === */
-        .portfolio-item {
-            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
-                        box-shadow 0.35s ease,
-                        border-color 0.35s ease;
-        }
-        .portfolio-item:hover {
-            transform: scale(1.06) translateY(-12px) !important;
-            box-shadow: 0 22px 45px rgba(255, 255, 255, 0.18) !important;
-            border-color: #777 !important;
-        }
-
-  
-        /* === Hover mosaïque depuis index 3, en priorité === */
-        .portfolio-item {
-            position: relative;
-            aspect-ratio: 4/3;
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            background: linear-gradient(135deg, #333, #1a1a1a);
-            border: 1px solid #333;
-        }
-
-        .portfolio-item:hover {
-            transform: scale(1.05) translateY(-10px) !important;
-            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1) !important;
-            border-color: #555 !important;
-        }
-
-  
-        /* === Correction : forcer le hover smooth même avec l'animation pop-animate === */
-        .portfolio-item {
-            position: relative;
-            aspect-ratio: 4/3;
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            background: linear-gradient(135deg, #333, #1a1a1a);
-            border: 1px solid #333;
-        }
-
-        .portfolio-item:hover {
-            /* on coupe l'animation d'apparition pour laisser le hover contrôler le transform */
-            animation: none !important;
-            transform: scale(1.05) translateY(-10px) !important;
-            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1) !important;
-            border-color: #555 !important;
-        }
-
-  
-        /* === Fix final : hover smooth + pas de disparition === */
-        .portfolio-item {
-            position: relative;
-            aspect-ratio: 4/3;
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            background: linear-gradient(135deg, #333, #1a1a1a);
-            border: 1px solid #333;
-        }
-
-        .portfolio-item:hover {
-            transform: scale(1.05) translateY(-10px) !important;
-            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1) !important;
-            border-color: #555 !important;
-        }
-
-        /* On neutralise la classe pop-animate pour éviter les conflits de transform/opacité */
-        .portfolio-grid.pop-animate .portfolio-item {
-            opacity: 1 !important;
-            transform: none !important;
-            animation: none !important;
-        }
-
-  
-        /* === ULTIME OVERRIDE : hover smooth + compat avec pop-animate === */
-        /* On garde les cartes visibles et sans animation forcée */
-        .portfolio-grid.pop-animate .portfolio-item {
-            opacity: 1 !important;
-            animation: none !important;
-        }
-
-        /* Transition smooth pour toutes les cartes */
-        .portfolio-item,
-        .portfolio-grid.pop-animate .portfolio-item {
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            background: linear-gradient(135deg, #333, #1a1a1a);
-            border: 1px solid #333;
-        }
-
-        /* Hover smooth hérité de index 3 : grandit + monte un peu */
-        .portfolio-item:hover,
-        .portfolio-grid.pop-animate .portfolio-item:hover {
-            transform: scale(1.05) translateY(-10px) !important;
-            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1) !important;
-            border-color: #555 !important;
-        }
-
-  
-        /* Image réelle à l'intérieur du bloc photo */
-        .profile-photo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        /* Ajustement du cadrage et de la position de la photo */
-        .profile-photo {
-          position: relative;
-          width: 220px;           /* adapte la largeur du cadre */
-          height: 280px;          /* adapte la hauteur */
-          border-radius: 20px;    /* garde les coins arrondis */
-          overflow: hidden;       /* empêche la photo de dépasser */
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          background: #222;       /* fond discret si la photo ne couvre pas tout */
-        }
-
-        .profile-photo-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;        /* couvre tout le rectangle sans déformation */
-          object-position: center;  /* centre la photo dans le cadre */
-          display: block;
-        }
-
-
-  
-        /* Retire l'emoji par-dessus la photo */
-        .profile-photo::before { content: none !important; }
-
-        /* Améliore le rendu d'une photo HD réduite */
-.profile-photo-img {
-  image-rendering: auto;            /* laisse le navigateur lisser correctement */
-  -webkit-transform: translateZ(0); /* force le rendu GPU pour lisser */
-  filter: contrast(1.02) saturate(1.05);
-  backface-visibility: hidden;
-}
-
-
-  
-        /* Images de projets (remplace les carrés colorés) */
-        .portfolio-image {
-            background-size: cover !important;
-            background-position: center !important;
-            background-repeat: no-repeat !important;
-        }
-
-  
-/* --- Images des carrousels (remplace les rectangles colorés) --- */
-.carousel-image {
-    background-size: cover !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-}
-
-
-        /* Make only the center image show a pointer cursor (clickable) */
-        .carousel-image.center { cursor: pointer; }
+@media(max-width:420px){.brand span.nm{display:none}}
 </style>
-  <style>@view-transition { navigation: auto; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
-  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
- </head>
- <body><!-- Interface 0 - Intro vidéo -->
- <div class="intro-screen">
-  <video
-    class="intro-video"
-    src="portfolio intro site 9.mp4"
-    autoplay
-    muted
-    playsinline
-    loop
-  ></video>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="brand"><i class="plus"></i><a href="#home" class="wide nm" data-go="home"><span class="nm">Dany Sedrati</span></a><i class="plus"></i></div>
+  <div class="tab" aria-hidden="true"></div>
+  <nav class="nav wide" aria-label="Menu">
+    <a href="#about" data-go="about">About me</a><i class="plus"></i>
+    <a href="#work" data-go="work">Work</a><i class="plus"></i>
+    <a href="#experience" data-go="experience">Experience</a><i class="plus"></i>
+    <a href="#contact" data-go="contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="sky" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i><i class="blob b5"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <h1 class="title wide">Portfolio</h1>
+  <p class="who wide">Media student &amp; content creator</p>
+  <div class="wheel" id="wheel" aria-label="Projects"></div>
+  <p class="hint">Grab the wheel to spin it, click a project to jump to it</p>
+</section>
+
+<div class="glowband">
+<section class="band" id="about">
+  <h2 class="h2 wide rv">About me</h2>
+  <div class="about">
+    <div class="me rv" id="aboutPhoto"><img src="img/profile.jpg" alt="Portrait of Dany Sedrati" width="900" height="1600" style="object-position:50% 28%"></div>
+    <div class="rv">
+      <p class="name wide">Dany Sedrati</p>
+      <p class="role">Media student &amp; content creator</p>
+      <p class="desc">I’m a Master’s student in Information and Communication at Paris‑Panthéon‑Assas University, specializing in Media, Audiences and Digital Cultures. Alongside my studies, I create content on social media about music, my greatest passion, breaking down the culture behind it so that anyone can follow. Curious and versatile, I combine video editing, motion design and writing to tell stories, inform and raise awareness, turning research into content that is creative, accessible and engaging.</p>
+      <p class="lbl">My tools</p>
+      <ul class="soft" id="aboutSoft"></ul>
+    </div>
+  </div>
+</section>
 </div>
 
-  <!-- Contenu principal -->
-  <div class="main-content"><!-- Page d'accueil -->
-   <div id="homePage" class="page-content">
-    <div class="header">
-     <video class="header-bg-video" autoplay muted loop playsinline>
-       <source src="portfolio fond site.mp4" type="video/mp4">
-     </video>
-     <div class="header-inner">
-     <h1>DANY SEDRATI</h1>
-     <p>Découvrez mes créations et projets réalisés</p><!-- Section profil -->
-     <div class="profile-container">
-      <div class="profile-photo">
-          
-      <picture>
-        <img class="profile-photo-img"
-             src="photo cv 1 correction 2.png"
-             srcset="photo cv 1 correction 2.png 1x, photo cv 1 correction 2.png 2x"
-             sizes="(max-width: 768px) 100px, 220px"
-             alt="Photo de profil"
-             width="220" height="280"
-             loading="eager" decoding="async">
-      </picture>
-
-      </div>
-      <div class="profile-section">
-       <div class="profile-info">
-        <div class="profile-name">
-         Dany Sedrati
-        </div>
-        <div class="profile-title">
-         Etudiant &amp; Créateur De Contenu
-        </div>
-        <div class="profile-description">
-         Étudiant en année de césure, passionné de musique et de création visuelle, je développe des projets mêlant montage vidéo, motion design et écriture. Curieux et polyvalent, j’aime explorer différents formats pour raconter, informer et sensibiliser, en rendant l’information accessible à tous. Très présent sur les réseaux, je m’inspire de la vulgarisation pour créer des contenus qui allient créativité, culture et engagement.
-        </div>
-        <div class="skills-section">
-         <div class="skills-title">
-          Mes Compétences Logiciels
-         </div>
-         <div class="skills-logos">
-          <div class="skill-logo after-effects" title="After Effects">
-           Ae
-          </div>
-          <div class="skill-logo photoshop" title="Photoshop">
-           Ps
-          </div>
-          <div class="skill-logo premiere" title="Premiere Pro">
-           Pr
-          </div>
-           <div class="skill-logo audition" title="Audition">
-           Au
-          </div>
-          <div class="skill-logo illustrator" title="Illustrator">
-           Ai
-          </div>
-          <div class="skill-logo davinci" title="DaVinci Resolve">
-           Dv
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-    </div>
-    <div class="portfolio-grid">
-        <div class="portfolio-item" onclick="openModal('project1')">
-      <div class="portfolio-image vaybzs-image-position" style="background-image: url('oui.png');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-        Vaybzs
-       </div>
-       <div class="portfolio-category">
-        Création De Contenu Média
-       </div>
-      </div>
-     </div>
-     <div class="portfolio-item" onclick="openModal('project8')">
-      <div class="portfolio-image booska-p-image" style="background-image: url('channels4_profile.jpg');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-        Booska-P
-       </div>
-       <div class="portfolio-category">
-        social media editor & journalist
-       </div>
-      </div>
-     </div>
-     <div class="portfolio-item" onclick="openModal('project2')">
-      <div class="portfolio-image" style="background-image: url('monks paris.jpeg');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-        Monks Paris <br> (Agence De Publicité)
-       </div>
-       <div class="portfolio-category">
-        Stage Assistant D.A (6 mois)
-       </div>
-      </div>
-     </div>
-     <div class="portfolio-item" onclick="openModal('project3')">
-      <div class="portfolio-image" style="background-image: url('art explora.png');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-       Art Explora
-       </div>
-       <div class="portfolio-category">
-        Stratégie & Création De Contenu Réseaux Sociaux 
-       </div>
-      </div>
-     </div>
-     <div class="portfolio-item" onclick="openModal('project4')">
-      <div class="portfolio-image" style="background-image: url('unnamed.webp');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-        All & All Accor
-       </div>
-       <div class="portfolio-category">
-        Concepts, Visuels & Contenu Réseaux Sociaux
-       </div>
-      </div>
-     </div>
-     <div class="portfolio-item" onclick="openModal('project5')">
-      <div class="portfolio-image" style="background-image: url('pk pas dans le 93 portfolio.png');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-        Et Pourquoi Pas Dans Le 93 ?
-       </div>
-       <div class="portfolio-category">
-        Reportage Audio
-       </div>
-      </div>
-     </div>
-     <div class="portfolio-item" onclick="openModal('project6')">
-      <div class="portfolio-image" style="background-image: url('motion design.jpg');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-       Motion Design
-       </div>
-       <div class="portfolio-category">
-       Adobe After Effect
-       </div>
-      </div>
-     </div>
-     <div class="portfolio-item" onclick="openModal('project7')">
-      <div class="portfolio-image" style="background-image: url('étalonnage.png');"></div>
-      <div class="portfolio-overlay">
-       <div class="portfolio-title">
-        Etalonnage
-       </div>
-       <div class="portfolio-category">
-        Davinci Resolve
-       </div>
-      </div>
-     </div>
-    </div>
-
-    <footer class="footer-contact">
-      <div class="footer-contact-inner">
-        <span class="footer-contact-label">CONTACT :</span>
-        <a href="mailto:Sedrati.dany@gmail.com" class="footer-contact-email">
-          Sedrati.dany@gmail.com
-        </a>
-
-        <span class="footer-contact-label" style="margin-left: 24px;">
-          LINKEDIN :
-        </span>
-        <a href="https://www.linkedin.com/in/dany-sedrati-91aa8a249/"
-           class="footer-contact-email"
-           target="_blank"
-           rel="noopener noreferrer">
-          Dany Sedrati
-        </a>
-
-        <span class="footer-contact-label" style="margin-left: 24px;">
-          TIKTOK :
-        </span>
-        <a href="https://www.tiktok.com/@vaybzs"
-           class="footer-contact-email"
-           target="_blank"
-           rel="noopener noreferrer">
-          Vaybzs
-        </a>
-
-        <span class="footer-contact-label" style="margin-left: 24px;">
-          INSTAGRAM :
-        </span>
-        <a href="https://www.instagram.com/vaybzs/?__pwa=1"
-           class="footer-contact-email"
-           target="_blank"
-           rel="noopener noreferrer">
-          vaybzs
-        </a>
-      </div>
-    </footer>
-
-    <!-- Page À propos -->
-    <div id="aboutPage" class="page-content" style="display: none;">
-     <div class="header">
-      <h1>À PROPOS</h1>
-      <p>En construction...</p>
-     </div>
-    </div><!-- Page Services -->
-    <div id="servicesPage" class="page-content" style="display: none;">
-     <div class="header">
-      <h1>SERVICES</h1>
-      <p>En construction...</p>
-     </div>
-    </div><!-- Page Contact -->
-    <div id="contactPage" class="page-content" style="display: none;">
-     <div class="header">
-      <h1>CONTACT</h1>
-      <p>En construction...</p>
-     </div>
-    </div>
-   </div><!-- Modal -->
-   <div class="modal" id="projectModal">
-    <div class="close-modal" onclick="closeModal()">
-     ×
-    </div>
-    <div class="modal-content">
-     <div class="modal-main-section">
-      <div class="carousel-group">  <!-- Wrapper seulement pour le carrousel et indicateurs -->
-        <div class="image-container">
-          <div class="image-carousel" id="imageCarousel"><!-- Les images seront ajoutées ici dynamiquement --></div>
-          <!-- Flèches de navigation ajoutées ici -->
-        <div class="project-nav-left" onclick="navigateProject(-1)">
-            <div class="arrow-line top"></div>
-            <div class="arrow-line bottom"></div>
-        </div>
-        <div class="project-nav-right" onclick="navigateProject(1)">
-            <div class="arrow-line top"></div>
-            <div class="arrow-line bottom"></div>
-        </div>
-        </div>
-        <div class="carousel-indicators" id="carouselIndicators"><!-- Les points indicateurs seront ajoutés ici dynamiquement --></div>
-      </div>
-      <div class="modal-text">  <!-- Maintenant indépendant -->
-        <div class="modal-title" id="modalTitle"></div>
-        <div class="modal-description" id="modalDescription"></div>
-      </div>
-      <div class="modal-skills" id="modalSkills"></div>
-      <div class="modal-competences" id="modalCompetences"></div>
-      <section class="modal-additional-projects">
-       <h2>PROJETS LIÉS</h2>
-       <div class="modal-projects-container" id="modalProjectsContainer">
-        <!-- Les projets liés seront ajoutés ici dynamiquement -->
-       </div>
-      </section>
-     </div>
-    </div>
-   </div>
-   <script>
-        const projects = {
-            project1: {
-                title: "Vaybzs",
-                description: "J’ai créé un compte sur les réseaux sociaux dédié à la culture musicale, où je partage des vidéos étalonnées mêlant motion design et vidéo autour des coulisses de l’industrie, des concepts et symboles du rap, ainsi que des publications d’actualité sur les nouvelles sorties musicales. L’objectif est d’informer tout en proposant un contenu visuellement travaillé et accessible.",
-                link: 'https://www.tiktok.com/@vaybzs',
-                images: [
-                    "vaybzs 2.jpg",
-                    "vaybzs 1.png",
-                    "vaybzs 3.png"
-                ],
-                imagePositions: [
-                    "center 25%",
-                    "center center",
-                    "center center"
-                ],
-                softwares: [ // Logiciels personnalisés pour ce projet
-                    { abbr: 'Ae', class: 'after-effects', title: 'After Effects' },
-                    { abbr: 'Ps', class: 'photoshop', title: 'Photoshop' },
-                    { abbr: 'Au', class: 'audition', title: 'Audition' },
-                    { abbr: 'Dv', class: 'davinci', title: 'DaVinci' }
-                ],
-                competences: [ // Compétences personnalisées pour ce projet
-                    'Recherches Approfondies',
-                    'Rédaction',
-                    'Vulgarisation Des Recherches',
-                    'Stratégie Sur Les Réseaux Sociaux'
-                ],
-                relatedProjects: ['project6', 'project7']  // Exemple pour project1
-            },
-            project2: {
-                title: "Monks Paris - Stage Assistant Directeur Artistique (6 mois)",
-                description: "Entre avril et septembre, j’ai réalisé un stage en tant qu’assistant directeur artistique au sein de l’agence de publicité internationale MediaMonks à Paris. J’y ai collaboré avec des concepteurs-rédacteurs et des directeurs artistiques sur divers projets, ce qui m’a permis de renforcer mes compétences en conception visuelle, en création de contenu éducatif et culturel, ainsi qu’en travail d’équipe créatif et en adaptation aux univers variés de grandes marques.",
-                link: 'https://www.monks.com/mediamonks-paris',
-                images: [
-                    "Monks 1.jpeg",
-                    "Monks 2.jpeg",
-                    "Monks 3.jpeg"
-                ],
-                softwares: [ // Exemple personnalisé pour project2
-                    { abbr: 'Ae', class: 'after-effects', title: 'After Effect' },
-                    { abbr: 'Ps', class: 'photoshop', title: 'Photoshop' },
-                    { abbr: 'Pr', class: 'premiere', title: 'Premiere Pro' },
-                    { abbr: 'Ai', class: 'illustrator', title: 'Illustrator' },
-
-                ],
-                competences: [ // Exemple personnalisé pour project2
-                    'Direction Artistique',
-                    'Conception Publicitaire',
-                    'Collaboration Équipe',
-                    'Professionnalisation'
-                ],
-                relatedProjects: ['project3', 'project4']  // Exemple pour project2
-            },
-            project3: {
-                title: "Art Explora",
-                description: "Durant mon stage chez MediaMonks Paris, j’ai participé à la création de contenus visuels et éditoriaux pour la fondation Art Explora, notamment la série « Tu savais que ? » visant à éduquer le public sur l’art. J’ai conçu la première vidéo, qui a défini la direction artistique de la série, et réalisé plusieurs publications autour du cinéma et de la culture. Mon objectif était de rendre la culture plus accessible et attractive, à travers une approche à la fois créative et pédagogique.",
-                link: 'https://www.instagram.com/p/DKH2oARsnjs/',
-                images: [
-                    "art explora 1.png",
-                    "art explora 2.png",
-                    "art explora 3.jpg"
-                ],
-                softwares: [ // Exemple personnalisé pour project3
-                    { abbr: 'Ae', class: 'after-effects', title: 'After Effects' },
-                    { abbr: 'Ps', class: 'photoshop', title: 'Photoshop' }
-                ],
-                competences: [ // Exemple personnalisé pour project3
-                    'Stratégie Réseaux Sociaux',
-                    'Création de Contenu',
-                    'Analyse d\'Audience',
-                    'Partenariats',
-                    'Word'
-                ],
-                relatedProjects: ['project2', 'project4']  // Exemple pour project3
-            },
-            project4: {
-                title: "All & All Accor",
-                description: "Pendant mon stage en tant qu’assistant directeur artistique chez Monks Paris, j’ai conçu de nombreux visuels et vidéos, tout en contribuant à la réflexion et à la création de campagnes social media et événementielles",
-                link: 'https://www.instagram.com/all.accor/',
-                images: [
-                    "all 1.png",
-                    "all 2.png",
-                    "all 3.jpg"
-                ],
-                softwares: [ // Exemple personnalisé pour project4
-                    { abbr: 'Ps', class: 'photoshop', title: 'Photoshop' },
-                    { abbr: 'Ae', class: 'after-effects', title: 'After Effects' }
-                ],
-                competences: [ // Exemple personnalisé pour project4
-                   'Conception de Visuels',
-                    'Gestion de Contenu',
-                    'Idéation Créative',
-                    'Stratégie',
-                    'Google docs'
-                ],
-                relatedProjects: ['project2', 'project3']  // Exemple pour project4
-            },
-            project5: {
-                title: "Et Pourquoi Pas Dans Le 93 ?",
-                description: "En 2024, avec mes camarades, j’ai réalisé pour une radio associative étudiante le reportage audio «Et Pourquoi Pas Dans Le 93 ?», sur les initiatives culturelles en Seine-Saint-Denis, notamment la musique classique et les conservatoires. J’ai participé à l’écriture et réalisé le montage seul, le reportage est aujourd’hui le plus écouté de la radio et disponible sur Spotify. Il vise à mettre en lumière les stéréotypes, les disparités sociales et le manque de moyens de certaines structures en banlieue.",
-                link: 'https://open.spotify.com/episode/370xlU3PA00Mlmm0iHBsG9?si=fe9c5f11057649fa',
-                images: [
-                    "pk pas dans le 93 site.jpg",
-                    "pk pas dans le 93 2.png",
-                    "pk pas dans le 93 3.png"
-                ],
-                softwares: [ // Exemple personnalisé pour project5
-                    { abbr: 'Au', class: 'audition', title: 'Audition' },
-                ],
-                competences: [ // Exemple personnalisé pour project5
-                    'Reportage Audio',
-                    'Montage Son',
-                    'Recherche Documentaire',
-                    'Interview',
-                    'Word'
-                ],
-                relatedProjects: []  // Exemple pour project5
-            },
-            project6: {
-                title: "Motion Design",
-                description: "Cela fait plus de 8 ans que je pratique le montage, et je me suis progressivement spécialisé en motion design de manière autodidacte. Ce style, qui combine esthétique et clarté, m’a permis de travailler sur des publicités pour All, des vidéos artistiques pour Art Explora, ainsi que sur des projets pour Vaybzs, chaque vidéo étant pour moi l’occasion d’explorer de nouvelles techniques et de perfectionner mon savoir-faire.",
-                link: 'https://www.tiktok.com/@vaybzs/video/7393011906656750880',
-                images: [
-                    "motion design 2.png",
-                    "motion design.png",
-                    "motion design 3.png"
-                ],
-                softwares: [ // Exemple personnalisé pour project6
-                    { abbr: 'Ae', class: 'after-effects', title: 'After Effects' },
-                    { abbr: 'Ps', class: 'photoshop', title: 'Photoshop' },
-                    { abbr: 'Ai', class: 'illustrator', title: 'Illustrator' },
-                ],
-                competences: [ // Exemple personnalisé pour project6
-                    'Animation 2D/3D',
-                    'Effets Visuels',
-                    'Composition',
-                    'Curiosité'
-                ],
-                relatedProjects: ['project1', 'project7', 'project3', 'project4']  // Exemple pour project6
-            },
-            project7: {
-                title: "Etalonnage",
-                description: "Je suis actuellement en cours d’apprentissage du logiciel DaVinci Resolve, en particulier pour maîtriser l’étalonnage des images, afin d’améliorer la cohérence visuelle et renforcer l’impact esthétique de mes montages.",
-                link: 'https://www.tiktok.com/@vaybzs/video/7552227267829566742',
-                images: [
-                    "étalonnage.png",
-                    "etalonnage 2.png",
-                    "etalonnage 3.png"
-                ],
-                softwares: [ // Exemple personnalisé pour project7
-                    { abbr: 'Dv', class: 'davinci', title: 'DaVinci Resolve' }
-                ],
-                competences: [ // Exemple personnalisé pour project7
-                    'Correction de Couleurs',
-                    'Étallonage Avancé',
-                    'Gestion de Flux Vidéo'
-                ],
-                relatedProjects: ['project1', 'project6']  // Exemple pour project7
-            },
-            project8: {
-                title: "Booska-P",
-                description: "Je suis actuellement en stage chez Booska-P en tant que journaliste et social media editor. J’y réalise du contenu pour TikTok et Instagram, notamment à partir d’une veille quotidienne sur l’actualité musicale. J’ai publié plusieurs articles et je me suis aussi occupé du format Flash Rap, un rendez-vous quotidien dont le but est de mettre en avant des artistes et les dernières actualités rap. Enfin, j’ai réalisé un reportage sur l’association Que de l’Amour, créée par Ghost Killer Track pour aider les enfants en situation de handicap.",
-                link: 'https://www.instagram.com/p/DX_R8-EsJdm/',
-                images: [
-                    "booska-que-de-lamour.png",
-                    "booska-flash-rap.jpg",
-                    "booska-kagurabachi.jpg"
-                ],
-                softwares: [
-                    { abbr: 'Pr', class: 'premiere', title: 'Premiere Pro' },
-                    { abbr: 'Ae', class: 'after-effects', title: 'After Effects' },
-                    { abbr: 'Pr', class: 'premiere', title: 'Premiere Pro' }
-                ],
-                competences: [
-                    'Écriture',
-                    'Journalisme',
-                    'Montage',
-                    'Veille'
-                ],
-                relatedProjects: ['project6', 'project5']
-            }
-        };
-
-        // === CLICKABLE CAROUSEL CONFIG ===
-// Change this to your desired URL (fallback if no per-project link is set).
-const DEFAULT_CAROUSEL_URL = 'https://example.com';
-
-// Returns the URL to open when the CENTER image is clicked.
-function getCarouselLinkFor(index) {
-    if (!currentProject) return DEFAULT_CAROUSEL_URL;
-    // Per-image links array support: currentProject.links = ['url1', 'url2', ...]
-    if (Array.isArray(currentProject.links) && currentProject.links[index]) {
-        return currentProject.links[index];
-    }
-    // Per-project single link support: currentProject.link = 'url'
-    if (typeof currentProject.link === 'string' && currentProject.link.trim().length > 0) {
-        return currentProject.link.trim();
-    }
-    // Fallback to a global default
-    return DEFAULT_CAROUSEL_URL;
-}
-// === END CLICKABLE CAROUSEL CONFIG ===
-
-    // Map des vignettes de la mosaïque (menu)
-    const projectsMosaicThumbs = {"project1": "oui.png", "project2": "monks paris.jpeg", "project3": "art explora.png", "project4": "unnamed.webp", "project5": "pk pas dans le 93 portfolio.png", "project6": "motion design.jpg", "project7": "étalonnage.png", "project8": "channels4_profile.jpg"};
-    const projectsMosaicPositions = {"project1": "center 25%"};
-let currentProject = null;
-        let currentImageIndex = 0;
-        let carouselInterval = null;
-        let currentPage = 'home';
-
-        // Fonction pour passer l'intro
-        
-        // Animation pop de la mosaïque de projets (page d'accueil)
-        function animatePortfolioGrid() {
-            const grid = document.querySelector('.portfolio-grid');
-            if (!grid) return;
-
-            const items = grid.querySelectorAll('.portfolio-item');
-
-            // On enlève la classe pour pouvoir relancer l’anim
-            grid.classList.remove('pop-animate');
-
-            // Force un reflow pour redémarrer proprement l’animation
-            void grid.offsetWidth;
-
-            // On donne un léger délai à chaque tuile pour l'effet progressif
-            items.forEach((item, index) => {
-                item.style.setProperty('--pop-delay', `${index * 0.07}s`);
-            });
-
-            // On (re)lance l’animation
-            grid.classList.add('pop-animate');
-        }
-
-
-        // Fonction pour passer l'intro
-        function skipIntro() {
-            const introScreen = document.querySelector('.intro-screen');
-            const mainContent = document.querySelector('.main-content');
-
-            introScreen.classList.add('skip');
-            setTimeout(() => {
-                mainContent.style.animation = 'quickFadeIn 0.8s ease forwards';
-                mainContent.style.opacity = '1';
-
-                // Dès que l’intro disparaît, on fait pop la mosaïque
-                animatePortfolioGrid();
-            }, 200);
-        }
-
-
-        // Fonction pour changer de page
-        function showPage(pageId) {
-            if (pageId === currentPage) return;
-
-            const currentPageElement = document.getElementById(currentPage + 'Page');
-            const newPageElement = document.getElementById(pageId + 'Page');
-
-            if (!currentPageElement || !newPageElement) return;
-
-            // Animation de sortie de la page actuelle
-            currentPageElement.classList.add('slide-out-left');
-
-            setTimeout(() => {
-                // Cacher la page actuelle
-                currentPageElement.style.display = 'none';
-                currentPageElement.classList.remove('slide-out-left');
-
-                // Préparer la nouvelle page
-                newPageElement.style.display = 'block';
-                newPageElement.classList.add('slide-in-right');
-
-                // Forcer le reflow
-                newPageElement.offsetHeight;
-
-                // Animation d'entrée de la nouvelle page
-                setTimeout(() => {
-                    newPageElement.classList.remove('slide-in-right');
-                }, 50);
-
-                currentPage = pageId;
-
-                // Si on revient sur la page d'accueil (via le menu),
-                // on relance l’animation pop de la mosaïque
-                if (pageId === 'home') {
-                    animatePortfolioGrid();
-                }
-            }, 250);
-        }
-
-function toggleMenu() {
-            const menuToggle = document.querySelector('.menu-toggle');
-            const navMenu = document.querySelector('.nav-menu');
-            const navOverlay = document.querySelector('.nav-overlay');
-            
-            menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-            navOverlay.classList.toggle('active');
-            
-            // Empêcher le scroll quand le menu est ouvert
-            if (navMenu.classList.contains('active')) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = 'auto';
-            }
-        }
-
-        function closeMenu() {
-            const menuToggle = document.querySelector('.menu-toggle');
-            const navMenu = document.querySelector('.nav-menu');
-            const navOverlay = document.querySelector('.nav-overlay');
-            
-            menuToggle.classList.remove('active');
-            navMenu.classList.remove('active');
-            navOverlay.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Event listeners
-        document.addEventListener('DOMContentLoaded', function() {
-            const introScreen = document.querySelector('.intro-screen');
-            if (introScreen) {
-                introScreen.addEventListener('click', skipIntro);
-            }
-
-            const introVideo = document.querySelector('.intro-video');
-            if (introVideo) {
-                introVideo.addEventListener('ended', skipIntro);
-            }
-        });
-
-        function updateContent() {
-        const modalTitle = document.getElementById('modalTitle');
-        const modalDescription = document.getElementById('modalDescription');
-        const modalSkills = document.getElementById('modalSkills');
-        const modalCompetences = document.getElementById('modalCompetences');
-        const imageCarousel = document.getElementById('imageCarousel');
-        const carouselIndicators = document.getElementById('carouselIndicators');
-        const modalProjectsContainer = document.getElementById('modalProjectsContainer');
-
-        currentImageIndex = 0;
-        
-        modalTitle.textContent = currentProject.title;
-        modalDescription.textContent = currentProject.description;
-
-        // Skills block
-        modalSkills.innerHTML = '';
-        const skillsSection = document.createElement('div');
-        skillsSection.className = 'skills-section';
-        skillsSection.innerHTML = `
-            <div class="skills-title animate-title">Logiciels utilisés</div>
-            <div class="skills-logos"></div>
-        `;
-        const skillsLogos = skillsSection.querySelector('.skills-logos');
-        currentProject.softwares.forEach((software, index) => {
-            const logo = document.createElement('div');
-            logo.className = `skill-logo ${software.class}`;
-            logo.title = software.title;
-            logo.textContent = software.abbr;
-            logo.style.animationDelay = `${1 + index * 0.1}s`;
-            skillsLogos.appendChild(logo);
-        });
-        modalSkills.appendChild(skillsSection);
-
-        // Competences block
-        modalCompetences.innerHTML = '';
-        const competencesSection = document.createElement('div');
-        competencesSection.className = 'competences-section';
-        competencesSection.innerHTML = `
-            <div class="competences-title animate-title">COMPETENCES REQUISES</div>
-            <div class="tech-stack"></div>
-        `;
-        const techStack = competencesSection.querySelector('.tech-stack');
-        currentProject.competences.forEach((competence, index) => {
-            const tag = document.createElement('span');
-            tag.className = 'tech-tag';
-            tag.textContent = competence;
-            tag.style.animationDelay = `${1.5 + index * 0.1}s`;
-            techStack.appendChild(tag);
-        });
-        modalCompetences.appendChild(competencesSection);
-
-        // Carousel
-        imageCarousel.innerHTML = '';
-        currentProject.images.forEach((imageSrc, index) => {
-            const img = document.createElement('div');
-            img.className = 'carousel-image';
-            img.style.backgroundImage = `url("${imageSrc}")`;
-            if (Array.isArray(currentProject.imagePositions) && currentProject.imagePositions[index]) {
-                img.style.backgroundPosition = currentProject.imagePositions[index];
-            }
-            img.dataset.index = index;
-            
-            if (index === 0) img.classList.add('center');
-            else if (index === 1) img.classList.add('right');
-            else if (index === currentProject.images.length - 1) img.classList.add('left');
-            else if (index === 2) img.classList.add('far-right');
-            else img.classList.add('far-left');
-            
-            img.onclick = (ev) => {
-    const isCenter = (index === currentImageIndex) || img.classList.contains('center');
-    if (isCenter) {
-        // Open link in a new tab
-        const url = getCarouselLinkFor(index);
-        if (url && typeof url === 'string') {
-            window.open(url, '_blank', 'noopener');
-            return;
-        }
-    }
-    // Not center (or no URL): rotate toward this image
-    rotateToImage(index);
-};
-imageCarousel.appendChild(img);
-        });
-
-        // Indicators
-        carouselIndicators.innerHTML = '';
-        currentProject.images.forEach((_, index) => {
-            const dot = document.createElement('div');
-            dot.className = 'indicator-dot';
-            if (index === 0) dot.classList.add('active');
-            dot.onclick = () => rotateToImage(index);
-            carouselIndicators.appendChild(dot);
-        });
-
-        // Related projects
-        modalProjectsContainer.innerHTML = '';
-        const relatedProjects = currentProject.relatedProjects || [];
-        relatedProjects.forEach((relatedId, index) => {
-            const relatedProject = projects[relatedId];
-            if (relatedProject) {
-                const row = document.createElement('div');
-                row.className = 'modal-project-row';
-                if (index % 2 === 1) row.classList.add('even');
-
-                const imageDiv = document.createElement('div');
-                imageDiv.className = 'modal-project-image-large';
-                const mosaic = projectsMosaicThumbs[relatedId] || null;
-                if (mosaic) {
-                    imageDiv.style.backgroundImage = `url("${mosaic}")`;
-                    imageDiv.style.backgroundSize = 'cover';
-                    imageDiv.style.backgroundPosition = projectsMosaicPositions[relatedId] || 'center';
-                } else {
-                    const mosaic = projectsMosaicThumbs[relatedId] || null;
-                const firstImage = (relatedProject.images && relatedProject.images.length) ? relatedProject.images[0] : null;
-                if (mosaic) {
-                    imageDiv.style.backgroundImage = `url("${mosaic}")`;
-                    imageDiv.style.backgroundSize = 'cover';
-                    imageDiv.style.backgroundPosition = projectsMosaicPositions[relatedId] || 'center';
-                } else if (firstImage) {
-                    imageDiv.style.backgroundImage = `url("${firstImage}")`;
-                    imageDiv.style.backgroundSize = 'cover';
-                    imageDiv.style.backgroundPosition = (Array.isArray(relatedProject.imagePositions) && relatedProject.imagePositions[0]) ? relatedProject.imagePositions[0] : 'center';
-                } else {
-                    imageDiv.style.backgroundImage = `linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%)`;
-                }
-                }
-                imageDiv.onclick = () => openModal(relatedId, true);
-
-                const infoDiv = document.createElement('div');
-                infoDiv.className = 'modal-project-info';
-
-                const h3 = document.createElement('h3');
-                h3.textContent = relatedProject.title;
-
-                const categoryDiv = document.createElement('div');
-                categoryDiv.className = 'category';
-                categoryDiv.textContent = 'Catégorie Exemple';
-
-                const p = document.createElement('p');
-                p.textContent = relatedProject.description;
-
-                const techStack = document.createElement('div');
-                techStack.className = 'tech-stack';
-                if (relatedProject.competences && relatedProject.competences.length > 0) {
-                    relatedProject.competences.slice(0, 3).forEach(comp => {
-                        const tag = document.createElement('span');
-                        tag.className = 'tech-tag';
-                        tag.textContent = comp;
-                        techStack.appendChild(tag);
-                    });
-                }
-
-                // DANY: Bouton "Voir le projet" pour le projet lié
-                const button = document.createElement('button');
-                button.className = 'view-project-btn';
-                button.textContent = 'Voir le projet';
-                button.onclick = () => openModal(relatedId, true);
-
-                infoDiv.appendChild(h3);
-                infoDiv.appendChild(categoryDiv);
-                infoDiv.appendChild(p);
-                infoDiv.appendChild(techStack);
-                infoDiv.appendChild(button);
-
-                row.appendChild(imageDiv);
-                row.appendChild(infoDiv);
-                modalProjectsContainer.appendChild(row);
-            }
-        });
-
-        const projectRows = modalProjectsContainer.querySelectorAll('.modal-project-row');
-        projectRows.forEach(row => row.classList.remove('animate-in'));
-
-        // Reset animations for titles
-        const titles = document.querySelectorAll('.animate-title');
-        titles.forEach(title => {
-            title.style.animation = 'none';
-            title.offsetHeight;
-            title.style.animation = 'fadeInUpFast 0.4s ease-out forwards';
-        });
-
-        setTimeout(handleScrollAnimation, 100);
-        setTimeout(() => startCarouselAutoRotation(), 800);
-    }
-
-        function openModal(projectId, scrollToTop = false) {
-    const modal = document.getElementById('projectModal');
-    currentProject = projects[projectId];
-    
-    if (modal.classList.contains('show')) {
-        modal.classList.remove('show');
-        if (carouselInterval) {
-            clearInterval(carouselInterval);
-            carouselInterval = null;
-        }
-        setTimeout(() => {
-            updateContent();
-            modal.classList.add('show');
-        }, 600);
-    } else {
-        modal.style.display = 'block';
-        document.body.style.overflow = 'hidden';
-        modal.offsetHeight;
-        setTimeout(() => {
-            updateContent();
-            modal.classList.add('show');
-        }, 10);
-    }
-    
-    if (scrollToTop) {
-        const carouselSection = document.querySelector('.image-container');
-        if (carouselSection) carouselSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-}
-
-        function rotateToImage(targetIndex) {
-            if (targetIndex === currentImageIndex) return;
-            
-            const images = document.querySelectorAll('.carousel-image');
-            const totalImages = images.length;
-            
-            // Calculer les nouvelles positions
-            images.forEach((img, index) => {
-                img.className = 'carousel-image';
-                
-                const relativePosition = (index - targetIndex + totalImages) % totalImages;
-                
-                if (relativePosition === 0) {
-                    img.classList.add('center');
-                } else if (relativePosition === 1) {
-                    img.classList.add('right');
-                } else if (relativePosition === totalImages - 1) {
-                    img.classList.add('left');
-                } else if (relativePosition === 2) {
-                    img.classList.add('far-right');
-                } else {
-                    img.classList.add('far-left');
-                }
-            });
-            
-            currentImageIndex = targetIndex;
-            
-            // Mettre à jour les indicateurs
-            const indicators = document.querySelectorAll('.indicator-dot');
-            indicators.forEach((dot, index) => {
-                if (index === currentImageIndex) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
-            });
-            
-            // Arrêter l'animation automatique pendant 15 secondes
-            if (carouselInterval) {
-                clearInterval(carouselInterval);
-                carouselInterval = null;
-            }
-            
-            // Redémarrer l'animation après 5 secondes
-            setTimeout(() => {
-                startCarouselAutoRotation();
-            }, 5000);
-        }
-
-        function startCarouselAutoRotation() {
-            if (carouselInterval) {
-                clearInterval(carouselInterval);
-            }
-            
-            if (!currentProject || currentProject.images.length <= 1) {
-                return;
-            }
-            
-            carouselInterval = setInterval(() => {
-                const nextIndex = (currentImageIndex + 1) % currentProject.images.length;
-                rotateToImage(nextIndex);
-            }, 2000);
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('projectModal');
-            
-            if (carouselInterval) {
-                clearInterval(carouselInterval);
-                carouselInterval = null;
-            }
-            
-            modal.classList.remove('show');
-            
-            // Attendre la fin de l'animation avant de cacher complètement
-            setTimeout(() => {
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }, 600);
-            
-            currentProject = null;
-            currentImageIndex = 0;
-        }
-
-        // Fermer la modal avec Échap
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeModal();
-            }
-        });
-
-       // Fermer la modale en cliquant sur le fond
-        const modal = document.getElementById('projectModal');
-        const modalContent = document.querySelector('.modal-content');
-
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                closeModal();
-            }
-        });
-
-        modalContent.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-
-        // Animation au scroll pour les projets dans la modal
-        function handleScrollAnimation() {
-            const modal = document.getElementById('projectModal');
-            if (!modal.classList.contains('show')) return;
-
-            const projectRows = document.querySelectorAll('.modal-project-row');
-            const scrollTop = modal.querySelector('.modal-content').scrollTop;
-            const windowHeight = window.innerHeight;
-
-            projectRows.forEach((row, index) => {
-                const rect = row.getBoundingClientRect();
-                const elementTop = rect.top;
-                const elementHeight = rect.height;
-                
-                // L'élément est visible quand il entre dans les 90% du bas de l'écran
-                if (elementTop < windowHeight * 0.9 && elementTop + elementHeight > 0) {
-                    setTimeout(() => {
-                        row.classList.add('animate-in');
-                    }, index * 100); // Délai progressif de 100ms entre chaque projet
-                }
-            });
-        }
-
-        // Écouter le scroll dans la modal
-        document.addEventListener('DOMContentLoaded', function() {
-            const modalContent = document.querySelector('.modal-content');
-            if (modalContent) {
-                modalContent.addEventListener('scroll', handleScrollAnimation);
-            }
-            
-            // Vérifier aussi au redimensionnement de la fenêtre
-            window.addEventListener('resize', handleScrollAnimation);
-        });
-        // Ordre séquentiel des projets pour la navigation (ajoute/modifie selon tes projects)
-        const projectOrder = ['project1', 'project2', 'project3', 'project4', 'project5', 'project6', 'project7', 'project8'];
-
-        // Nouvelle fonction pour naviguer entre projets
-        function navigateProject(direction) {
-            if (!currentProject) return;
-            const currentId = Object.keys(projects).find(key => projects[key] === currentProject);
-            let currentIndex = projectOrder.indexOf(currentId);
-            let newIndex = (currentIndex + direction + projectOrder.length) % projectOrder.length;
-            const newProjectId = projectOrder[newIndex];
-
-            // Get elements to animate
-            const imageCarousel = document.getElementById('imageCarousel');
-            const carouselIndicators = document.getElementById('carouselIndicators');
-            const modalText = document.querySelector('.modal-text');
-            const modalSkills = document.getElementById('modalSkills');
-            const modalCompetences = document.getElementById('modalCompetences');
-            const modalAdditionalProjects = document.querySelector('.modal-additional-projects');
-            const animElements = [imageCarousel, carouselIndicators, modalText, modalSkills, modalCompetences, modalAdditionalProjects];
-
-            // Stop carousel
-            if (carouselInterval) {
-                clearInterval(carouselInterval);
-                carouselInterval = null;
-            }
-
-            // Determine classes
-            const outClass = direction > 0 ? 'slide-out-left' : 'slide-out-right';
-            const inClass = direction > 0 ? 'slide-in-right' : 'slide-in-left';
-
-            // Animate out
-            animElements.forEach(el => {
-                if (el) el.classList.add(outClass);
-            });
-
-            // After animation out, update content and animate in
-            setTimeout(() => {
-                // Remove out class
-                animElements.forEach(el => {
-                    if (el) el.classList.remove(outClass);
-                });
-
-                // Update content with new project
-                currentProject = projects[newProjectId];
-                updateContent();
-
-                // Now animate in the new elements
-                const newAnimElements = [document.getElementById('imageCarousel'), document.getElementById('carouselIndicators'), document.querySelector('.modal-text'), document.getElementById('modalSkills'), document.getElementById('modalCompetences'), document.querySelector('.modal-additional-projects')];
-                newAnimElements.forEach(el => {
-                    if (el) {
-                        el.classList.add(inClass);
-                    }
-                });
-
-                // Remove inClass after animation
-                setTimeout(() => {
-                    newAnimElements.forEach(el => {
-                        if (el) el.classList.remove(inClass);
-                    });
-                    // Restart carousel
-                    setTimeout(() => startCarouselAutoRotation(), 800);
-                }, 600);
-
-                // Scroll to carousel if needed
-                const carouselSection = document.querySelector('.image-container');
-                if (carouselSection) carouselSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 600);
-        }
-    </script>
+<section class="band" id="work">
+  <h2 class="h2 wide rv">Work<small>Personal projects &amp; creations</small></h2>
+  <div id="workList"></div>
+</section>
+
+<section class="band" id="experience">
+  <h2 class="h2 wide rv">Experience<small>Internships &amp; collaborations</small></h2>
+  <div id="expList"></div>
+</section>
+
+<footer>
+  <div class="band" id="contact">
+    <h2 class="h2 wide rv">Contact</h2>
+    <ul class="contact rv">
+      <li><b>Email</b><a href="mailto:Sedrati.dany@gmail.com">Sedrati.dany@gmail.com</a></li>
+      <li><b>LinkedIn</b><a href="https://www.linkedin.com/in/dany-sedrati-91aa8a249/" target="_blank" rel="noopener">Dany Sedrati</a></li>
+      <li><b>TikTok</b><a href="https://www.tiktok.com/@vaybzs" target="_blank" rel="noopener">@vaybzs</a></li>
+      <li><b>Instagram</b><a href="https://www.instagram.com/vaybzs/" target="_blank" rel="noopener">vaybzs</a></li>
+    </ul>
+    <p class="fine">© Dany Sedrati</p>
   </div>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'996c9db1b1145ea2',t:'MTc2MTg0NTE2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
-<!-- === DANY: Controller pour intro + clic mosaïque (avec commentaires) === -->
+</footer>
+
 <script>
-// ==================
-// DANY: Réglages
-// ==================
-// Durée de la transition (ms) pour enchaîner proprement l'intro et l'apparition du contenu.
-// Tu peux modifier 800 pour accélérer / ralentir.
-const transitionDuration = 800;
+{
+const SOFT={ae:["After Effects","adobe-after-effects-logo.png"],ps:["Photoshop","adobe-photoshop-logo.png"],pr:["Premiere Pro","adobe-premiere-pro-logo.png"],au:["Audition","adobe-audition-cc-logo.png"],ai:["Illustrator","adobe-illustrator-logo.png"],dv:["DaVinci Resolve","davinci-resolve-studio-logo.png"]};
 
-// Flag pour éviter de rejouer la transition plusieurs fois
-let __hasTransitioned = false;
+const P=[
+{id:"vaybzs",sec:"work",title:"Vaybzs",kind:"Media content creation",imgs:["oui.jpg","vaybzs-tiktok.jpg","vaybzs-1.jpg","vaybzs-3.jpg"],
+ desc:"I created a social media account dedicated to music culture, where I share color-graded videos blending motion design and footage about the inner workings of the industry and the concepts and symbols of rap, alongside news posts on new music releases. The goal is to inform while delivering content that is visually polished and accessible.",
+ link:"https://www.tiktok.com/@vaybzs",go:"View on TikTok",soft:["ae","ps","au","dv"],comp:["In-depth research","Writing","Making research accessible","Social media strategy"]},
+{id:"motion",sec:"work",title:"Motion Design",kind:"Adobe After Effects",imgs:["motion-design-popsmoke.jpg","motion-design-1.jpg","motion-design-2.jpg","motion-design-3.jpg"],
+ desc:"I’ve been editing video for more than 8 years and gradually specialized in motion design, entirely self-taught. This style, which pairs aesthetics with clarity, has led me to work on ads for All, artistic videos for Art Explora and projects for Vaybzs. Every video is a chance to explore new techniques and sharpen my craft.",
+ link:"https://www.tiktok.com/@vaybzs/video/7575946134640741654",go:"Watch the video",soft:["ae","ps","ai"],comp:["2D/3D animation","Visual effects","Compositing","Curiosity"]},
+{id:"etalonnage",sec:"work",title:"Color Grading",kind:"DaVinci Resolve",imgs:["etalonnage.jpg","etalonnage-2.jpg","etalonnage-3.jpg"],
+ desc:"I’m currently learning DaVinci Resolve, with a focus on mastering color grading to improve the visual consistency and aesthetic impact of my edits.",
+ link:"https://www.tiktok.com/@vaybzs/video/7552227267829566742",go:"Watch the video",soft:["dv"],comp:["Color correction","Advanced grading","Video workflow management"]},
+{id:"pk93",sec:"work",title:"Et Pourquoi Pas Dans Le 93 ?",kind:"Audio report",imgs:["pk-pas-dans-le-93-site.jpg","pk-pas-dans-le-93-2.jpg","pk-pas-dans-le-93-3.jpg"],
+ desc:"In 2024, together with fellow students, I produced the audio report “Et Pourquoi Pas Dans Le 93 ?” (“Why Not in the 93?”) for a student community radio station. It explores cultural initiatives in Seine-Saint-Denis, particularly classical music and music conservatories. I co-wrote the piece and handled the entire edit on my own; it is now the station’s most-listened report and is available on Spotify. It sheds light on stereotypes, social inequality and the lack of resources facing some suburban institutions.",
+ link:"https://open.spotify.com/episode/370xlU3PA00Mlmm0iHBsG9",go:"Listen on Spotify",soft:["au"],comp:["Audio reporting","Sound editing","Desk research","Interviewing"]},
+{id:"booska",sec:"experience",title:"Booska-P",kind:"Social media editor & journalist",imgs:["booska-que-de-lamour.jpg","booska-flash-rap.jpg","booska-kagurabachi.jpg"],
+ desc:"I’m currently interning at Booska-P as a journalist and social media editor, creating content for TikTok and Instagram based on daily monitoring of music news. I’ve published several articles and run Flash Rap, a daily format spotlighting artists and the latest rap news. I also produced a report on Que de l’Amour, the charity founded by Ghost Killer Track to support children with disabilities.",
+ link:"https://www.instagram.com/p/DX_R8-EsJdm/",go:"View on Instagram",soft:["pr","ae"],comp:["Writing","Journalism","Video editing","News monitoring"]},
+{id:"monks",sec:"experience",title:"Monks Paris",kind:"Assistant art director internship · 6 months",imgs:["monks-1.jpg","monks-2.jpg","monks-3.jpg"],
+ desc:"From April to September, I interned as an assistant art director at the international advertising agency MediaMonks in Paris. Working alongside copywriters and art directors on a range of projects, I strengthened my skills in visual design and in educational and cultural content creation, as well as in creative teamwork and adapting to the worlds of major brands.",
+ link:"https://www.monks.com/mediamonks-paris",go:"Visit the agency",soft:["ae","ps","pr","ai"],comp:["Art direction","Advertising concepts","Teamwork","Professional growth"]},
+{id:"artexplora",sec:"experience",title:"Art Explora",kind:"Social media strategy & content creation",imgs:["art-explora-1.jpg","art-explora-2.jpg","art-explora-3.jpg"],
+ desc:"During my internship at MediaMonks Paris, I helped create visual and editorial content for the Art Explora foundation, including the “Tu savais que ?” (“Did you know?”) series designed to teach audiences about art. I created the first video, which set the art direction for the series, and produced several posts on film and culture. My aim was to make culture more accessible and appealing through an approach that is both creative and educational.",
+ link:"https://www.instagram.com/p/DKH2oARsnjs/",go:"View on Instagram",soft:["ae","ps"],comp:["Social media strategy","Content creation","Audience analysis","Partnerships"]},
+{id:"all",sec:"experience",title:"All & All Accor",kind:"Concepts, visuals & social content",imgs:["all-3.jpg","all-1.jpg","all-2.jpg"],
+ desc:"During my internship as an assistant art director at Monks Paris, I designed numerous visuals and videos and contributed to developing and producing social media and event campaigns.",
+ link:"https://www.instagram.com/all.accor/",go:"View on Instagram",soft:["ps","ae"],comp:["Visual design","Content management","Creative ideation","Strategy"]}
+];
 
-/**
- * DANY: Lance la transition de sortie de l'intro ET l'animation d'apparition du contenu
- * - Appelé au clic sur l'écran d'intro OU quand la vidéo d'intro se termine.
- * - Démarre l'animation du contenu exactement au moment de la transition.
- */
-function startMainTransition() {
-  if (__hasTransitioned) return;
-  __hasTransitioned = true;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=false;
 
-  const intro = document.querySelector('.intro-screen');
-  const mainContent = document.querySelector('.main-content');
+/* ---------- logiciels About ---------- */
+$("#aboutSoft").innerHTML=Object.values(SOFT).map(([n,f])=>`<li><img src="img/${f}" alt="" width="22" height="22">${esc(n)}</li>`).join("");
 
-  if (intro) {
-    // Applique la classe de sortie (si utilisée dans ton CSS)
-    intro.classList.add('skip');
-    // Option de sécurité: masque l'intro après la durée paramétrable
-    setTimeout(() => {
-      intro.style.display = 'none';
-    }, transitionDuration);
+/* ---------- projets ---------- */
+const projHTML=(p,i)=>`
+<article class="proj${i%2?" flip":""}" id="p-${p.id}">
+  <div class="frame rv" data-i="0">
+    <div class="track">${p.imgs.map((s,k)=>`<img src="img/${s}" alt="${esc(p.title)}, image ${k+1}" loading="lazy">`).join("")}</div>
+    <div class="dots">${p.imgs.map((_,k)=>`<button type="button" aria-label="Image ${k+1}"${k?"":' class="on"'}></button>`).join("")}</div>
+  </div>
+  <div class="txt rv">
+    <p class="kind">${esc(p.kind)}</p>
+    <h3 class="ptitle wide">${esc(p.title)}</h3>
+    <p class="desc">${esc(p.desc)}</p>
+    <ul class="chips">${p.comp.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+    <div class="row">
+      <div class="logos">${p.soft.map(k=>`<img src="img/${SOFT[k][1]}" alt="${SOFT[k][0]}" title="${SOFT[k][0]}" width="28" height="28">`).join("")}</div>
+      <a class="go" href="${p.link}" target="_blank" rel="noopener">${esc(p.go)} ↗</a>
+    </div>
+  </div>
+</article>`;
+$("#workList").innerHTML=P.filter(p=>p.sec==="work").map(projHTML).join("");
+$("#expList").innerHTML=P.filter(p=>p.sec==="experience").map(projHTML).join("");
+
+/* ---------- carrousels qui slident ---------- */
+const frames=[...document.querySelectorAll(".frame")];
+const setSlide=(f,i,instant)=>{
+  const t=$(".track",f),n=t.children.length;i=(i+n)%n;f.dataset.i=i;
+  if(instant){t.style.transition="none";t.style.transform=`translateX(${-i*100}%)`;t.offsetWidth;t.style.transition=""}
+  else t.style.transform=`translateX(${-i*100}%)`;
+  f.querySelectorAll(".dots button").forEach((b,k)=>b.classList.toggle("on",k===i));
+};
+frames.forEach(f=>{
+  f.querySelectorAll(".dots button").forEach((b,k)=>b.addEventListener("click",()=>setSlide(f,k)));
+  $(".track",f).addEventListener("click",()=>setSlide(f,+f.dataset.i+1));
+  f.addEventListener("mouseenter",()=>f.dataset.hold=1);
+  f.addEventListener("mouseleave",()=>delete f.dataset.hold);
+});
+const visObs=new IntersectionObserver(es=>es.forEach(e=>e.target.dataset.vis=e.isIntersecting?1:""),{threshold:.4});
+frames.forEach(f=>visObs.observe(f));
+if(!reduce)setInterval(()=>frames.forEach(f=>{if(f.dataset.vis&&!f.dataset.hold&&!f.classList.contains("landing"))setSlide(f,+f.dataset.i+1)}),3400);
+
+/* ---------- apparition en fondu au scroll ---------- */
+const rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvObs.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el=>rvObs.observe(el));
+
+/* ---------- roue de cartes ---------- */
+const wheel=$("#wheel"),hero=$(".hero");
+/* images des tuiles de l'ancien portfolio (fit = logo affiché en entier sur sa couleur) */
+const TILE={vaybzs:{img:"oui.jpg"},monks:{img:"monks-tile.jpg"},artexplora:{img:"artexplora-tile.jpg"},all:{img:"all-tile.jpg",fit:"#04032f"},
+  pk93:{img:"pk93-tile.jpg"},motion:{img:"motion-design-popsmoke.jpg"},etalonnage:{img:"etalonnage.jpg"},booska:{img:"booska-tile.jpg"}};
+const ORDER=["booska","vaybzs","artexplora","motion","pk93","monks","etalonnage","all"];   /* Booska-P juste à côté de la photo */
+const deck=[{id:"about",title:"About me",img:"profile.jpg",land:"profile.jpg"},...ORDER.map(id=>P.find(p=>p.id===id)).map(p=>({id:p.id,title:p.title,img:TILE[p.id].img,fit:TILE[p.id].fit,land:p.imgs[0]}))];
+const cards=[...deck,...deck];             /* deux tours pour remplir le cercle */
+const STEP=360/cards.length;
+wheel.innerHTML=cards.map((c,i)=>`<div class="card${c.id==="about"?" big":""}" data-id="${c.id}"><div class="cin" tabindex="${i<deck.length?0:-1}" role="button" aria-label="${esc(c.title)}"${c.fit?` style="background:${c.fit}"`:""}><img src="img/${c.img}" alt="" draggable="false"${c.fit?' class="fit"':""}><span class="wide">${esc(c.title)}</span></div></div>`).join("");
+const els=[...wheel.children];
+let cw,ch,R,cx,cy,off=0,speed=0,hover=false,flying=false,dragging=false,vel=0;
+const HS=1.5,BIG=1.5;
+const size=()=>{
+  const W=innerWidth,H=hero.clientHeight;
+  cw=W<600?Math.min(W*.37,170,H*.26):Math.max(124,Math.min(W*.165,240,H*.27));ch=cw*1.47;R=cw*3.35;
+  cx=W/2;cy=H*(W<600?.6:.76)+R;
+  els.forEach(e=>{const k=e.classList.contains("big")?BIG:1;e.style.width=cw*k+"px";e.style.height=ch*k+"px"});
+};
+size();addEventListener("resize",size);
+els.forEach(e=>{e.addEventListener("mouseenter",()=>hover=true);e.addEventListener("mouseleave",()=>hover=false)});
+let last=performance.now();const T0=last;
+const tick=now=>{
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!dragging){
+    vel*=Math.exp(-dt*2.2);off+=vel*dt;               /* élan après avoir lâché la roue */
+    /* au chargement : immobile 1 s, puis démarre doucement et atteint sa vitesse à 3 s */
+    const since=(now-T0)/1000,u=Math.min(1,Math.max(0,(since-1)/2)),ramp=u*u*(3-2*u);
+    const target=(hover||flying||reduce||Math.abs(vel)>2)?0:-5*ramp;   /* degrés par seconde, sens inverse : vers la gauche */
+    if(since<3&&!hover&&!flying&&Math.abs(vel)<=2)speed=target;else speed+=(target-speed)*Math.min(1,dt*4);
+    off+=speed*dt;
   }
-
-  if (mainContent) {
-    // DANY: démarre l'animation du contenu IMMÉDIATEMENT (au moment de la transition)
-    mainContent.style.animation = 'quickFadeIn 0.8s ease forwards';
-    mainContent.style.opacity = '1';
-
-    // Lance l'animation "pop" de la mosaïque si dispo
-    try {
-      if (typeof animatePortfolioGrid === 'function') {
-        animatePortfolioGrid();
-      }
-    } catch(e) {
-      // silencieux, comme demandé
-    }
+  if(hero.getBoundingClientRect().bottom>0){
+    els.forEach((e,i)=>{
+      let a=((i*STEP+off)%360+540)%360-180;
+      e.style.visibility=Math.abs(a)>105?"hidden":"";
+      e.style.zIndex=200-Math.round(Math.abs(a));
+      e.dataset.a=a;
+      const k=e.classList.contains("big")?BIG:1,w=cw*k,h=ch*k;      /* ta photo : 1,5x, même base, dépasse d'1/3 en haut */
+      e.style.transform=`translate(${cx-w/2}px,${cy-h/2}px) rotate(${a}deg) translateY(${-R-(h-ch)/2}px)`;
+    });
   }
+  requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+
+/* ---------- vol de la carte vers le projet ---------- */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const scrollTween=(toY,dur,onFrame,done)=>{
+  const y0=scrollY,t0=performance.now();
+  const max=document.documentElement.scrollHeight-innerHeight;toY=Math.max(0,Math.min(max,toY));
+  const step=now=>{const t=Math.min(1,(now-t0)/dur),e=ease(t);
+    scrollTo({top:lerp(y0,toY,e),behavior:"instant"});onFrame&&onFrame(t,e);
+    t<1?requestAnimationFrame(step):done&&done()};
+  requestAnimationFrame(step);
+};
+const fly=card=>{
+  if(flying)return;
+  const id=card.dataset.id;
+  const tgt=id==="about"?$("#aboutPhoto"):$(`#p-${id} .frame`);
+  if(!tgt)return;
+  const box=tgt.closest(".proj")||tgt;
+  box.querySelectorAll(".rv").forEach(el=>el.classList.add("in"));tgt.classList.add("in");
+  if(tgt.classList.contains("frame"))setSlide(tgt,0,true);
+  const r=$(".cin",card).getBoundingClientRect(),a=+card.dataset.a;
+  const sx=r.left+r.width/2,sy=r.top+r.height/2,big=card.classList.contains("big"),k0=card.matches(":hover")?(big?1.18:HS):1,sw=cw*(big?BIG:1)*k0,sh=ch*(big?BIG:1)*k0;
+  const fl=document.createElement("div");fl.className="flyer";
+  const dk=deck.find(d=>d.id===id);
+  fl.style.background=dk.fit||"#151515";
+  fl.innerHTML=`<img src="img/${dk.img}" alt=""${dk.fit?' class="fit"':""}><img src="img/${dk.land}" alt="">`;
+  const fadeIn=fl.lastChild;
+  document.body.appendChild(fl);
+  const place=(x,y,w,h,rot)=>{fl.style.width=w+"px";fl.style.height=h+"px";fl.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${rot}deg)`};
+  place(sx,sy,sw,sh,a);
+  flying=true;card.classList.add("gone");tgt.classList.add("landing");
+  const tr0=tgt.getBoundingClientRect();
+  const toY=scrollY+tr0.top-(innerHeight-tr0.height)/2;
+  const dur=reduce?1:Math.max(1100,Math.min(1900,900+Math.abs(toY-scrollY)*.25));
+  scrollTween(toY,dur,(t,e)=>{
+    const tr=tgt.getBoundingClientRect();
+    const k=ease(Math.min(1,t*1.05));
+    fadeIn.style.opacity=Math.max(0,Math.min(1,(t-.45)/.4));
+    place(lerp(sx,tr.left+tr.width/2,k),lerp(sy,tr.top+tr.height/2,k)-Math.sin(Math.PI*t)*40,
+          lerp(sw,tr.width,k),lerp(sh,tr.height,k),lerp(a,0,k)+Math.sin(Math.PI*t)*-10);
+  },()=>{
+    tgt.classList.remove("landing");
+    tgt.dataset.hold=1;setTimeout(()=>{if(!tgt.matches(":hover"))delete tgt.dataset.hold},2600);
+    fl.style.transition="opacity .35s";fl.style.opacity=0;
+    setTimeout(()=>fl.remove(),380);
+    flying=false;
+    setTimeout(()=>card.classList.remove("gone"),500);   /* la carte revient à sa place dans la roue */
+  });
+};
+/* attraper la roue pour la faire tourner */
+let lastX=0,lastT=0,moved=0,captured=false,noClick=false;
+wheel.addEventListener("pointerdown",e=>{
+  if(flying||e.button>0||!e.target.closest(".card"))return;
+  dragging=true;moved=0;captured=false;vel=0;speed=0;lastX=e.clientX;lastT=performance.now();
+});
+wheel.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  const dx=e.clientX-lastX,now=performance.now(),dt=Math.max(1,now-lastT)/1000;
+  moved+=Math.abs(dx);lastX=e.clientX;lastT=now;
+  if(moved>6&&!captured){captured=true;wheel.classList.add("dragging");try{wheel.setPointerCapture(e.pointerId)}catch(_){}}
+  const d=dx/R*57.2958;off+=d;vel=vel*.6+(d/dt)*.4;
+});
+const endDrag=()=>{
+  if(!dragging)return;dragging=false;wheel.classList.remove("dragging");
+  if(moved>6)noClick=true;
+  if(performance.now()-lastT>90)vel=0;vel=Math.max(-240,Math.min(240,vel));
+};
+wheel.addEventListener("pointerup",endDrag);wheel.addEventListener("pointercancel",endDrag);
+wheel.addEventListener("click",e=>{if(noClick){noClick=false;return}const c=e.target.closest(".card");if(c)fly(c)});
+wheel.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("cin")){e.preventDefault();fly(e.target.parentElement)}});
+
+/* ---------- menu ---------- */
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();if(flying)return;
+  const el=document.getElementById(a.dataset.go);
+  const y=a.dataset.go==="home"?0:scrollY+el.getBoundingClientRect().top-70;
+  scrollTween(y,reduce?1:1000);
+}));
+if(matchMedia("(hover: none)").matches)$(".hint").textContent="Swipe the wheel, tap a project to open it";
+const top=$("#top");
+const onScroll=()=>top.classList.toggle("solid",scrollY>innerHeight*.6);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
 }
-
-// ==================
-// DANY: Wiring des événements pour l'intro
-// ==================
-(function setupIntroSync(){
-  const intro = document.querySelector('.intro-screen');
-  const video = document.querySelector('.intro-video');
-
-  // Clic pour passer l'intro
-  if (intro) {
-    intro.addEventListener('click', startMainTransition);
-  }
-  // Fin naturelle de la vidéo -> transition
-  if (video) {
-    video.addEventListener('ended', startMainTransition);
-  }
-})();
-
-// ==================
-// DANY: Rendre openModal accessible globalement (au cas où)
-// ==================
-(function exposeOpenModal(){
-  try {
-    if (typeof openModal === 'function') {
-      // Expose en global pour les onclick="openModal('projectX')"
-      window.openModal = openModal;
-    }
-  } catch(e) {
-    // silencieux
-  }
-})();
-
 </script>
-<!-- === FIN Controller DANY === -->
 </body>
 </html>
