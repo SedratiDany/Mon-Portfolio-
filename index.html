@@ -165,7 +165,7 @@ footer{border-top:1px solid var(--line);background:linear-gradient(#0b0b0b,#1a04
 <section class="band" id="about">
   <h2 class="h2 wide rv">About me</h2>
   <div class="about">
-    <div class="me rv" id="aboutPhoto"><img src="img/profile.jpg" alt="Portrait of Dany Sedrati" width="900" height="1600" style="object-position:50% 28%"></div>
+    <div class="me rv" id="aboutPhoto"><img src="profile.jpg" alt="Portrait of Dany Sedrati" width="900" height="1600" style="object-position:50% 28%"></div>
     <div class="rv">
       <p class="name wide">Dany Sedrati</p>
       <p class="role">Media student &amp; content creator</p>
@@ -236,13 +236,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const reduce=false;
 
 /* ---------- logiciels About ---------- */
-$("#aboutSoft").innerHTML=Object.values(SOFT).map(([n,f])=>`<li><img src="img/${f}" alt="" width="22" height="22">${esc(n)}</li>`).join("");
+$("#aboutSoft").innerHTML=Object.values(SOFT).map(([n,f])=>`<li><img src="${f}" alt="" width="22" height="22">${esc(n)}</li>`).join("");
 
 /* ---------- projets ---------- */
 const projHTML=(p,i)=>`
 <article class="proj${i%2?" flip":""}" id="p-${p.id}">
   <div class="frame rv" data-i="0">
-    <div class="track">${p.imgs.map((s,k)=>`<img src="img/${s}" alt="${esc(p.title)}, image ${k+1}" loading="lazy">`).join("")}</div>
+    <div class="track">${p.imgs.map((s,k)=>`<img src="${s}" alt="${esc(p.title)}, image ${k+1}" loading="lazy">`).join("")}</div>
     <div class="dots">${p.imgs.map((_,k)=>`<button type="button" aria-label="Image ${k+1}"${k?"":' class="on"'}></button>`).join("")}</div>
   </div>
   <div class="txt rv">
@@ -251,7 +251,7 @@ const projHTML=(p,i)=>`
     <p class="desc">${esc(p.desc)}</p>
     <ul class="chips">${p.comp.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
     <div class="row">
-      <div class="logos">${p.soft.map(k=>`<img src="img/${SOFT[k][1]}" alt="${SOFT[k][0]}" title="${SOFT[k][0]}" width="28" height="28">`).join("")}</div>
+      <div class="logos">${p.soft.map(k=>`<img src="${SOFT[k][1]}" alt="${SOFT[k][0]}" title="${SOFT[k][0]}" width="28" height="28">`).join("")}</div>
       <a class="go" href="${p.link}" target="_blank" rel="noopener">${esc(p.go)} ↗</a>
     </div>
   </div>
@@ -290,7 +290,7 @@ const ORDER=["booska","vaybzs","artexplora","motion","pk93","monks","etalonnage"
 const deck=[{id:"about",title:"About me",img:"profile.jpg",land:"profile.jpg"},...ORDER.map(id=>P.find(p=>p.id===id)).map(p=>({id:p.id,title:p.title,img:TILE[p.id].img,fit:TILE[p.id].fit,land:p.imgs[0]}))];
 const cards=[...deck,...deck];             /* deux tours pour remplir le cercle */
 const STEP=360/cards.length;
-wheel.innerHTML=cards.map((c,i)=>`<div class="card${c.id==="about"?" big":""}" data-id="${c.id}"><div class="cin" tabindex="${i<deck.length?0:-1}" role="button" aria-label="${esc(c.title)}"${c.fit?` style="background:${c.fit}"`:""}><img src="img/${c.img}" alt="" draggable="false"${c.fit?' class="fit"':""}><span class="wide">${esc(c.title)}</span></div></div>`).join("");
+wheel.innerHTML=cards.map((c,i)=>`<div class="card${c.id==="about"?" big":""}" data-id="${c.id}"><div class="cin" tabindex="${i<deck.length?0:-1}" role="button" aria-label="${esc(c.title)}"${c.fit?` style="background:${c.fit}"`:""}><img src="${c.img}" alt="" draggable="false"${c.fit?' class="fit"':""}><span class="wide">${esc(c.title)}</span></div></div>`).join("");
 const els=[...wheel.children];
 let cw,ch,R,cx,cy,off=0,speed=0,hover=false,flying=false,dragging=false,vel=0;
 const HS=1.5,BIG=1.5;
@@ -351,7 +351,7 @@ const fly=card=>{
   const fl=document.createElement("div");fl.className="flyer";
   const dk=deck.find(d=>d.id===id);
   fl.style.background=dk.fit||"#151515";
-  fl.innerHTML=`<img src="img/${dk.img}" alt=""${dk.fit?' class="fit"':""}><img src="img/${dk.land}" alt="">`;
+  fl.innerHTML=`<img src="${dk.img}" alt=""${dk.fit?' class="fit"':""}><img src="${dk.land}" alt="">`;
   const fadeIn=fl.lastChild;
   document.body.appendChild(fl);
   const place=(x,y,w,h,rot)=>{fl.style.width=w+"px";fl.style.height=h+"px";fl.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotate(${rot}deg)`};
